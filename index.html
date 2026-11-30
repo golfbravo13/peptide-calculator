@@ -1151,20 +1151,20 @@
     #pv-mine .proto-add:hover { background: rgba(56,224,199,0.2); }
 
     /* Protocol sub-navigation (segmented) */
-    #tab-protocols .proto-nav {
+    .proto-nav {
       display: flex; gap: 4px; padding: 4px; margin-bottom: 20px;
       background: var(--bg-raised); border: 1px solid var(--border-subtle);
       border-radius: var(--r-pill); position: sticky; top: 8px; z-index: 10;
       backdrop-filter: blur(8px);
     }
-    #tab-protocols .proto-viewbtn {
+    .proto-viewbtn {
       flex: 1; padding: 9px 12px; border: none; background: transparent;
       color: var(--ink-muted); font-family: inherit; font-size: 0.82rem; font-weight: 600;
       border-radius: var(--r-pill); cursor: pointer; transition: all var(--t-fast) var(--ease);
       min-height: 40px; letter-spacing: -0.005em;
     }
-    #tab-protocols .proto-viewbtn:hover { color: var(--ink); }
-    #tab-protocols .proto-viewbtn.active {
+    .proto-viewbtn:hover { color: var(--ink); }
+    .proto-viewbtn.active {
       background: var(--primary); color: #fff; box-shadow: var(--shadow-sm);
     }
 
@@ -1184,6 +1184,103 @@
     #tab-protocols .today-row .tnames { flex: 1; color: var(--text); }
     #tab-protocols .today-row .tflag { font-size: 0.68rem; color: #FFB74D; font-weight: 700; white-space: nowrap; }
     #tab-protocols .today-rest { padding: 10px 13px; color: var(--text2); font-size: 0.85rem; }
+
+    /* ── v9: shared sub-nav, Library grouping, evidence chips, Protocol Builder ── */
+    .pep-group-label {
+      width: 100%; margin: 10px 0 2px; font-size: 0.66rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted);
+    }
+    .pep-group-label:first-child { margin-top: 0; }
+    .ev {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 700; white-space: nowrap; vertical-align: middle;
+    }
+    .ev-approved    { background: rgba(61,220,151,0.14);  color: #3DDC97; }
+    .ev-trials      { background: rgba(124,108,255,0.18); color: #B8C5FF; }
+    .ev-limited     { background: rgba(255,200,87,0.14);  color: #FFC857; }
+    .ev-preclinical { background: rgba(255,91,114,0.14);  color: #FF8A9A; }
+    .split-flag { color: var(--warning); font-weight: 700; font-size: 0.72rem; white-space: nowrap; }
+    .caution-banner {
+      border-left: 3px solid var(--warning); background: rgba(255,138,92,0.08);
+      padding: 10px 13px; border-radius: var(--r-sm); font-size: 0.82rem;
+      color: var(--text2); line-height: 1.5; margin-bottom: 12px;
+    }
+    .caution-banner b { color: var(--ink); }
+    .app-select {
+      width: 100%; max-width: 420px; padding: 11px 13px; border-radius: var(--r-sm);
+      border: 1px solid var(--border); background: var(--bg-raised); color: var(--ink);
+      font-family: inherit; font-size: 0.9rem; min-height: 44px;
+    }
+    .b-intro { font-size: 0.86rem; color: var(--text2); line-height: 1.55; margin-bottom: 4px; }
+    .b-step {
+      display: flex; align-items: center; gap: 10px; margin: 20px 0 10px;
+      font-weight: 700; font-size: 0.95rem; color: var(--ink);
+    }
+    .b-step small { font-weight: 500; color: var(--ink-muted); font-size: 0.78rem; }
+    .b-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%; flex: none;
+      background: var(--primary); color: #fff; font-size: 0.78rem; font-weight: 700;
+    }
+    .b-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+    .b-goal {
+      display: flex; flex-direction: column; gap: 2px; text-align: left;
+      padding: 12px 13px; min-height: 76px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-raised); color: var(--ink);
+      font-family: inherit; cursor: pointer; transition: all var(--t-fast) var(--ease);
+    }
+    .b-goal:hover { border-color: var(--border-strong); }
+    .b-goal .g-ico  { font-size: 1.1rem; line-height: 1.2; }
+    .b-goal .g-name { font-weight: 700; font-size: 0.86rem; }
+    .b-goal .g-sub  { font-size: 0.71rem; color: var(--ink-muted); line-height: 1.3; }
+    .b-goal.on { border-color: var(--accent); background: var(--accent-soft); }
+    .b-goal.on .g-name { color: var(--accent); }
+    .b-empty { text-align: center; color: var(--ink-muted); font-size: 0.86rem; padding: 22px 10px; }
+    .b-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .b-btn {
+      padding: 9px 16px; border-radius: 999px; font-family: inherit; font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; min-height: 40px;
+      border: 1px solid var(--border); background: var(--bg-raised); color: var(--ink);
+      transition: all var(--t-fast) var(--ease);
+    }
+    .b-btn:hover { border-color: var(--border-strong); }
+    .b-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .b-btn.teal { background: var(--accent-soft); border-color: rgba(56,224,199,0.32); color: var(--accent); }
+    .b-note {
+      border-left: 3px solid var(--primary); background: var(--primary-soft);
+      padding: 10px 13px; border-radius: var(--r-sm); font-size: 0.82rem;
+      color: var(--text2); line-height: 1.5; margin-top: 10px;
+    }
+    .b-note b { color: var(--ink); }
+    details.b-det {
+      border: 1px solid var(--border-subtle); border-radius: 12px;
+      background: var(--bg-raised); margin-bottom: 10px; overflow: hidden;
+    }
+    details.b-det > summary {
+      padding: 13px 15px; cursor: pointer; list-style: none;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-weight: 700; font-size: 0.9rem; color: var(--ink); min-height: 48px;
+    }
+    details.b-det > summary::-webkit-details-marker { display: none; }
+    details.b-det > summary::after { content: "+"; margin-left: auto; color: var(--ink-muted); font-size: 1.1rem; font-weight: 500; }
+    details.b-det[open] > summary::after { content: "–"; }
+    details.b-det .s-sub { font-weight: 500; font-size: 0.76rem; color: var(--ink-muted); }
+    .b-body { padding: 0 15px 15px; font-size: 0.84rem; color: var(--text2); line-height: 1.55; }
+    .b-body ul, .b-body ol { margin: 6px 0 0 18px; padding: 0; }
+    .b-body li { margin-bottom: 6px; }
+    .b-body b { color: var(--ink); }
+    .b-kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; margin: 4px 0 12px; font-size: 0.82rem; }
+    .b-kv dt { color: var(--ink-muted); font-weight: 600; }
+    .b-kv dd { margin: 0; color: var(--text); }
+    .b-sched { display: grid; grid-template-columns: 78px 1fr; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; }
+    .b-sched > div { padding: 9px 12px; font-size: 0.8rem; border-bottom: 1px solid var(--border-subtle); }
+    .b-sched > div:nth-last-child(-n+2) { border-bottom: none; }
+    .b-sched .d { font-weight: 700; color: var(--ink); background: var(--bg-raised); }
+    .b-sched .i { color: var(--text2); line-height: 1.6; }
+    .b-sched .i .sl { color: var(--ink-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-right: 6px; }
+    .b-sched .i .fa { color: #FFB74D; font-size: 0.68rem; font-weight: 700; }
+    .today-src { font-size: 0.72rem; color: var(--ink-muted); margin-top: 8px; }
+    #tab-protocols .today-row .tunits { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--data, #B8C5FF); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1251,14 +1348,14 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <h1>Peptide Reconstitution Calculator</h1>
     </div>
-    <p>Select your dose, vial strength and water volume to get started.</p>
+    <p>Work out a dose, build a protocol for your goals, look up a peptide, and track your vials.</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Sections">
     <button class="tab-btn" role="tab" id="tabbtn-calc"    aria-controls="tab-calc"    aria-selected="true"  data-tab="calc"    onclick="switchTab('calc',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-syringe"/></svg><span>Calculate</span></button>
-    <button class="tab-btn" role="tab" id="tabbtn-presets" aria-controls="tab-presets" aria-selected="false" data-tab="presets" tabindex="-1" onclick="switchTab('presets',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-dna"/></svg><span>Guide</span></button>
+    <button class="tab-btn" role="tab" id="tabbtn-protocols" aria-controls="tab-protocols" aria-selected="false" data-tab="protocols" tabindex="-1" onclick="switchTab('protocols',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Plan</span></button>
+    <button class="tab-btn" role="tab" id="tabbtn-presets" aria-controls="tab-presets" aria-selected="false" data-tab="presets" tabindex="-1" onclick="switchTab('presets',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-dna"/></svg><span>Library</span></button>
     <button class="tab-btn" role="tab" id="tabbtn-vials"   aria-controls="tab-vials"   aria-selected="false" data-tab="vials"   tabindex="-1" onclick="switchTab('vials',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-vial"/></svg><span>Track</span></button>
-    <button class="tab-btn" role="tab" id="tabbtn-protocols" aria-controls="tab-protocols" aria-selected="false" data-tab="protocols" tabindex="-1" onclick="switchTab('protocols',this)"><svg class="tab-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Protocol</span></button>
     <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
   </div>
 
@@ -1279,6 +1376,11 @@
   <div id="calc-mode-single">
     <div class="card">
       <div class="card-title">💉 How much to draw?</div>
+
+      <div class="selector-group">
+        <label class="selector-label" for="calc-quick">⚡ Quick start <span style="color:var(--text2);font-size:0.8rem;font-weight:400;">(optional — loads a peptide's standard vial, water and starting dose)</span></label>
+        <select id="calc-quick" class="app-select" onchange="if(this.value!==''){loadPresetInCalc(+this.value);}"></select>
+      </div>
 
       <!-- STEP 1: DOSE -->
       <div class="selector-group">
@@ -1563,335 +1665,20 @@
        TAB 2 — PEPTIDE GUIDE
   ════════════════════════════════════════════════════════════════════ -->
   <div id="tab-presets" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-presets" hidden>
+
+    <div class="proto-nav" role="tablist" aria-label="Library views">
+      <button class="proto-viewbtn active" role="tab" aria-selected="true" data-view="peptides" onclick="showProtoView('peptides',this)">Peptides</button>
+      <button class="proto-viewbtn" role="tab" aria-selected="false" data-view="dosage" onclick="showProtoView('dosage',this)">Dosage Tables</button>
+      <button class="proto-viewbtn" role="tab" aria-selected="false" data-view="cycles" onclick="showProtoView('cycles',this)">Cycles</button>
+    </div>
+
+    <div class="proto-view" id="pv-peptides">
     <div class="card">
-      <div class="card-title">🧬 Common Peptide Reference</div>
-      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:18px;">Select a peptide to view typical dosing and reconstitution info. Use the button to pre-fill the calculator.</p>
+      <div class="card-title">🧬 Peptide Library</div>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:18px;">Tap a peptide for its mix, dose ladder with syringe units, timing, cycle and how strong the evidence is.</p>
       <div class="peptide-pills" id="peptide-pills-list"></div>
       <div id="peptide-detail" style="display:none"></div>
     </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       TAB 3 — VIAL TRACKER
-  ════════════════════════════════════════════════════════════════════ -->
-  <div id="tab-vials" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-vials" hidden>
-    <div class="card">
-      <div class="card-title">➕ Add Vial</div>
-      <div class="grid grid-2">
-        <div class="field">
-          <label class="fld">Peptide Name</label>
-          <input type="text" id="v-name" placeholder="e.g. BPC-157" />
-        </div>
-        <div class="field">
-          <label class="fld">Vial Size (mg)</label>
-          <input type="number" id="v-vial-mg" placeholder="e.g. 5" min="0" step="0.1" />
-        </div>
-      </div>
-      <div class="grid grid-2" style="margin-top:14px;">
-        <div class="field">
-          <label class="fld">BAC Water Added (mL)</label>
-          <input type="number" id="v-water-ml" placeholder="e.g. 2" min="0" step="0.1" />
-        </div>
-        <div class="field">
-          <label class="fld">Dose per Injection (mg)</label>
-          <input type="number" id="v-dose-mg" placeholder="e.g. 0.25" min="0" step="0.01" />
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px;">
-        <label class="fld">Notes (optional)</label>
-        <input type="text" id="v-notes" placeholder="e.g. 2x daily, morning and evening" />
-      </div>
-      <button class="btn btn-primary" onclick="addVial()" style="margin-top:14px;">+ Add Vial to Tracker</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title">📋 Active Vials</div>
-      <div id="vial-list" class="vial-list">
-        <div class="empty-state">
-          <div class="big">💊</div>
-          <div>No vials tracked yet. Add one above to get started.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════════════
-       TAB 4 — PROTOCOL (My Protocol · Dosage · Cycles)
-  ══════════════════════════════════════════════════════════════ -->
-  <div id="tab-protocols" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-protocols" hidden>
-
-    <div class="proto-nav" role="tablist" aria-label="Protocol views">
-      <button class="proto-viewbtn active" role="tab" aria-selected="true" onclick="showProtoView('mine',this)">My Protocol</button>
-      <button class="proto-viewbtn" role="tab" aria-selected="false" onclick="showProtoView('dosage',this)">Dosage Tables</button>
-      <button class="proto-viewbtn" role="tab" aria-selected="false" onclick="showProtoView('cycles',this)">Cycles</button>
-    </div>
-
-    <div class="proto-view" id="pv-mine">
-
-    <!-- TODAY / NEXT INJECTION -->
-    <div class="card" id="today-card">
-      <div class="card-title">📍 Today &mdash; <span id="today-name" style="color:var(--accent);"></span></div>
-      <div id="today-doses" class="today-doses"></div>
-      <div class="tip" id="today-tip" style="margin-top:12px;"></div>
-    </div>
-
-    <!-- Intro + profile -->
-    <div class="card">
-      <div class="card-title">🗓️ Protocol Reference</div>
-      <p class="proto-intro">Your personal dosage protocols, best injection times, and the full weekly schedule — all in one place. Tap <strong style="color:var(--primary)">→ Calculator</strong> on any peptide to pre-fill the main calc.</p>
-      <div class="profile-chips">
-        <div class="chip">Male <b>·</b> 90 kg</div>
-        <div class="chip">Gym <b>5–6×/wk</b></div>
-        <div class="chip">Weight <b>Stable</b></div>
-        <div class="chip">Bloodwork <b>Clear</b></div>
-        <div class="chip">Goal <b>Recomp &amp; Recovery</b></div>
-      </div>
-    </div>
-
-    <!-- BEST TIMES TO TAKE -->
-    <div class="card">
-      <div class="card-title">⏰ Best Times to Take</div>
-      <p class="proto-intro" style="margin-bottom:14px;">When to inject matters as much as how much. The GH stack is the only timing-critical one — it <strong style="color:#FFB74D">must be fasted at bedtime</strong>. Everything else is flexible.</p>
-      <div class="timing-grid">
-        <div class="timing-col">
-          <h4><span class="dot-am"></span>Morning</h4>
-          <div class="when">On waking / AM</div>
-          <ul>
-            <li><span class="pill-bpc">BPC-157</span><span class="tag">1st of 2 daily</span></li>
-            <li><span>GHK-Cu <span class="badge badge-pink" style="font-size:0.6rem;">GLOW</span></span><span class="tag">food-independent</span></li>
-            <li><span class="pill-cjc">CJC</span><span class="pill-ipa" style="margin-left:-2px;">+Ipa</span><span class="tag fast-flag">opt. fasted AM</span></li>
-          </ul>
-        </div>
-        <div class="timing-col">
-          <h4><span class="dot-day"></span>Daytime</h4>
-          <div class="when">Any time · no fasting</div>
-          <ul>
-            <li><span class="pill-tb">TB-500</span><span class="tag">2×/week</span></li>
-            <li><span class="pill-ret">Retatrutide</span><span class="tag">1×/week, same day</span></li>
-            <li><span class="pill-bpc">BPC-157</span><span class="tag">2nd dose (PM)</span></li>
-          </ul>
-        </div>
-        <div class="timing-col">
-          <h4><span class="dot-pm"></span>Pre-Bed <span class="fast-flag" style="font-size:0.62rem;">⚠ FASTED</span></h4>
-          <div class="when">2–3 hrs after last meal</div>
-          <ul>
-            <li><span class="pill-cjc">CJC-1295</span><span class="tag fast-flag">required</span></li>
-            <li><span class="pill-ipa">Ipamorelin</span><span class="tag fast-flag">required</span></li>
-            <li><span style="color:var(--text2);font-size:0.78rem;">→ mix in 1 syringe</span><span class="tag">12 units</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="tip" style="margin-top:14px;border-left:3px solid #FFB74D;">
-        <b>⚠ The one rule that matters most:</b> insulin from food competes with growth-hormone release. Eat well through the day, then inject the CJC-1295 + Ipamorelin stack at bedtime on an empty stomach (2–3 hrs fasted) so the GH pulse fires during deep sleep.
-      </div>
-    </div>
-
-    <!-- INDIVIDUAL PROTOCOLS -->
-    <div class="card">
-      <div class="card-title">💉 Individual Peptide Protocols</div>
-
-      <!-- Retatrutide -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:var(--primary);"></span><h3>Retatrutide</h3><span class="badge badge-purple">GLP-1 / GIP / Glucagon</span></div>
-        <div class="proto-note">At 90 kg with stable weight, <b>2–4 mg/week is the sensible ceiling</b> — metabolic benefit without the aggressive GI effects of clinical weight-loss doses (9–12 mg). Goal is recomposition, not weight reduction. <b>Reassess at 8 weeks.</b></div>
-        <table>
-          <thead><tr><th>Phase</th><th>Dose</th><th>Duration</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td>Start — tolerance</td><td class="hl">0.5 mg</td><td class="muted">Wk 1–2</td><td class="muted">Subcut, same day weekly</td></tr>
-            <tr><td>Titration 1</td><td class="hl">1.0 mg</td><td class="muted">Wk 3–4</td><td class="muted">Monitor GI tolerance</td></tr>
-            <tr><td>Titration 2</td><td class="hl">2.0 mg</td><td class="muted">Wk 5–8</td><td class="muted">Reassess end of Wk 8</td></tr>
-            <tr><td>Maintenance</td><td class="hl">2–4 mg</td><td class="muted">Ongoing</td><td class="muted">Adjust to response</td></tr>
-          </tbody>
-        </table>
-        <div class="tip"><b>Inject:</b> Subcut (abdomen/thigh/upper arm) · same day each week · no fasting · 30–60 min after a light meal reduces nausea during titration · keep protein ~<b>180 g/day</b> to protect muscle.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('Retatrutide',10,3,2)">+ Add to Tracker</button></div>
-      </div>
-
-      <div class="proto-divider"></div>
-
-      <!-- BPC-157 -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:var(--accent);"></span><h3>BPC-157</h3><span class="badge badge-teal">Repair &amp; Recovery</span></div>
-        <div class="proto-note">Ideal for <b>joint health, connective tissue repair and gut integrity</b> — highly relevant training 5–6 days/week. Works locally, so injection site matters.</div>
-        <table>
-          <thead><tr><th>Parameter</th><th>Recommendation</th></tr></thead>
-          <tbody>
-            <tr><td>Dose</td><td class="hl">250 mcg × 2 daily <span style="color:var(--text2);font-weight:400;">(500 mcg/day)</span></td></tr>
-            <tr><td>Timing</td><td>Morning + Evening</td></tr>
-            <tr><td>Injection</td><td>Subcut · 27–30 g needle</td></tr>
-            <tr><td>Site</td><td>Near problem area · else abdomen</td></tr>
-            <tr><td>Cycle</td><td class="hl">6–8 wks on → 4 wks off</td></tr>
-            <tr><td>BAC Water</td><td>3 mL per vial</td></tr>
-          </tbody>
-        </table>
-        <div class="tip"><b>Site tip:</b> For a specific joint/tendon issue, rotate injections near that site — BPC-157 has a strong local effect. TB-500 handles systemic coverage.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.25,5,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('BPC-157',5,3,0.25)">+ Add to Tracker</button></div>
-      </div>
-
-      <div class="proto-divider"></div>
-
-      <!-- TB-500 -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:var(--warning);"></span><h3>TB-500</h3><span class="badge badge-orange">Systemic Recovery</span></div>
-        <div class="proto-note">Works <b>systemically</b> — site doesn't need to be near the injury. Focus is systemic recovery, flexibility and connective-tissue resilience. 2.5 mg loading suits 90 kg; scaling to 5 mg is unnecessary here.</div>
-        <table>
-          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
-          <tbody>
-            <tr><td>Loading</td><td class="hl">2.0–2.5 mg</td><td>2×/wk (Mon + Thu)</td><td class="muted">Wk 1–6</td></tr>
-            <tr><td>Maintenance</td><td class="hl">2.0 mg</td><td>1×/wk</td><td class="muted">Wk 7+</td></tr>
-          </tbody>
-        </table>
-        <div class="tip"><b>Inject:</b> Subcut · any site (systemic) · any time of day · no fasting · BAC Water 3 mL per vial.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(2.5,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('TB-500',10,3,2.5)">+ Add to Tracker</button></div>
-      </div>
-
-      <div class="proto-divider"></div>
-
-      <!-- CJC-1295 -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:#4FC3F7;"></span><h3>CJC-1295 (No DAC)</h3><span class="badge badge-sky">GHRH · GH Stack</span></div>
-        <div class="proto-note">A GHRH agonist — tells the pituitary to <b>release growth hormone</b>. Always stacked with Ipamorelin for a synergistic pulse. At 90 kg, <b>200 mcg is the sweet spot</b>. <b style="color:#FFB74D;">⚠ Fasting required</b> — carbs/fat before injection blunt the GH response.</div>
-        <table>
-          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
-          <tbody>
-            <tr><td>Start</td><td class="hl">100 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 1–2</td></tr>
-            <tr><td>Titration</td><td class="hl">150 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 3–4</td></tr>
-            <tr><td>Maintenance</td><td class="hl">200 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 5–12</td></tr>
-          </tbody>
-        </table>
-        <table style="margin-top:8px;">
-          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
-          <tbody>
-            <tr><td>Vial / BAC</td><td class="hl">10 mg / 3 mL <span style="color:var(--text2);font-weight:400;">= 3,333 mcg/mL</span></td></tr>
-            <tr><td>U-100 units</td><td>100 mcg = 3 u · 150 = 4.5 u · <b>200 = 6 u</b></td></tr>
-            <tr><td>Cycle</td><td class="hl">8–12 wks on → 4–8 wks off</td></tr>
-          </tbody>
-        </table>
-        <div class="tip" style="border-left:3px solid #4FC3F7;"><b>⚠ Fasting rule:</b> inject at bedtime, ≥2–3 hrs after your last meal. Eat well during the day, then let the bedtime injection work in deep sleep.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('CJC-1295',10,3,0.2)">+ Add to Tracker</button></div>
-      </div>
-
-      <div class="proto-divider"></div>
-
-      <!-- Ipamorelin -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:#FFB74D;"></span><h3>Ipamorelin</h3><span class="badge badge-amber">GHRP · GH Stack</span></div>
-        <div class="proto-note">A selective GH-releasing peptide acting on a <b>different receptor</b> to CJC-1295 — together they produce a much larger combined GH pulse. Selective: doesn't meaningfully raise cortisol or prolactin. Same fasting rule.</div>
-        <table>
-          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
-          <tbody>
-            <tr><td>Start</td><td class="hl">100 mcg</td><td>Daily (with CJC)</td><td class="muted">Wk 1–2</td></tr>
-            <tr><td>Titration</td><td class="hl">150–200 mcg</td><td>Daily (with CJC)</td><td class="muted">Wk 3–4</td></tr>
-            <tr><td>Maintenance</td><td class="hl">200 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 5–12</td></tr>
-          </tbody>
-        </table>
-        <div class="tip" style="border-left:3px solid #FFB74D;"><b>GH Stack:</b> draw CJC-1295 200 mcg (6 u) + Ipamorelin 200 mcg (6 u) into the same U-100 syringe = <b>12 units total</b>. One bedtime injection, fasted. Vial 10 mg / 3 mL.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('Ipamorelin',10,3,0.2)">+ Add to Tracker</button></div>
-      </div>
-    </div>
-
-    <!-- STACKS -->
-    <div class="card">
-      <div class="card-title">🧬 Signature Stacks</div>
-
-      <!-- WOLVERINE STACK -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:var(--accent);"></span><h3>Wolverine Stack</h3><span class="badge badge-teal">BPC-157 + TB-500</span></div>
-        <div class="proto-note">The classic <b>recovery &amp; healing</b> stack — BPC-157's local tissue repair paired with TB-500's systemic reach. Together they cover tendons, ligaments, muscle and gut. The go-to for injury rehab and hard training blocks.</div>
-        <table>
-          <thead><tr><th>Component</th><th>Dose</th><th>Timing</th><th>Frequency</th></tr></thead>
-          <tbody>
-            <tr><td><span class="pill-bpc">BPC-157</span></td><td class="hl">250 mcg ×2</td><td>AM + PM, 8–12 h apart</td><td>Daily</td></tr>
-            <tr><td><span class="pill-tb">TB-500</span></td><td class="hl">2.0–2.5 mg</td><td>Any time, no fasting</td><td>2×/wk loading → 1×/wk</td></tr>
-          </tbody>
-        </table>
-        <div class="tip"><b>Cycle:</b> run 6–8 weeks, then 4 weeks off. <b>Best times:</b> BPC-157 morning &amp; evening; TB-500 whenever convenient (Mon + Thu pairs well). Neither needs fasting — keep them separate from the bedtime GH stack only for injection comfort, not for efficacy. <b>Note:</b> BPC-157 is WADA-banned — avoid if drug-tested.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.25,5,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ BPC in Calculator</button><button class="proto-add" onclick="addProtocolVial('BPC-157',5,3,0.25)">+ Add to Tracker</button></div>
-      </div>
-
-      <div class="proto-divider"></div>
-
-      <!-- GLOW STACK -->
-      <div class="proto-sec">
-        <div class="proto-head"><span class="proto-dot" style="background:#FF79C6;"></span><h3>GLOW Stack</h3><span class="badge badge-pink">GHK-Cu + TB-500 + BPC-157</span></div>
-        <div class="proto-note">The <b>skin, hair &amp; aesthetic recovery</b> stack. GHK-Cu drives collagen, skin quality and hair, while TB-500 + BPC-157 handle tissue repair. Often sold as a single blended 70 mg vial — reconstitute once, draw one shot.</div>
-        <table>
-          <thead><tr><th>Component</th><th>Typical share (70 mg vial)</th><th>Effect</th></tr></thead>
-          <tbody>
-            <tr><td><span style="color:#FF79C6;font-weight:600;">GHK-Cu</span></td><td class="hl">50 mg</td><td class="muted">Collagen, skin, hair</td></tr>
-            <tr><td><span class="pill-tb">TB-500</span></td><td class="hl">10 mg</td><td class="muted">Systemic repair</td></tr>
-            <tr><td><span class="pill-bpc">BPC-157</span></td><td class="hl">10 mg</td><td class="muted">Local tissue repair</td></tr>
-          </tbody>
-        </table>
-        <table style="margin-top:8px;">
-          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
-          <tbody>
-            <tr><td>Dose</td><td class="hl">~700 mcg blend / day (10 units)</td></tr>
-            <tr><td>Best time</td><td>Evening preferred (GHK-Cu can be mildly stimulating) · no fasting</td></tr>
-            <tr><td>Cycle</td><td class="hl">4–8 wks on → 4 wks off</td></tr>
-            <tr><td>BAC Water</td><td>10 mL per 70 mg vial (reduces sting)</td></tr>
-          </tbody>
-        </table>
-        <div class="tip" style="border-left:3px solid #FF79C6;"><b>Heads-up:</b> GHK-Cu has a deep blue colour — normal, that's the copper. Inject subcut and rotate sites. Because it's a fixed blend, use the <b>Blend</b> mode in the Calculator to dial the exact units.</div>
-        <div class="proto-actions"><button class="proto-use" onclick="switchTab('calc',document.getElementById('tabbtn-calc'));setTimeout(()=>{var b=document.querySelectorAll('.mode-btn'); if(b[1]) switchCalcMode('blend',b[1]);},120)">→ Blend Calculator</button><button class="proto-add" onclick="addProtocolVial('GLOW Blend',70,10,0.7)">+ Add to Tracker</button></div>
-      </div>
-    </div>
-
-    <!-- WEEKLY SCHEDULE -->
-    <div class="card">
-      <div class="card-title">📅 Combined Weekly Schedule</div>
-      <p class="proto-intro" style="margin-bottom:14px;">All five running together. BPC-157 daily (AM + PM); TB-500 twice weekly; CJC + Ipamorelin daily at bedtime (fasted); Retatrutide once weekly on Sunday. <span style="color:#FFB74D;">⚠ GH stack = fasted bedtime only.</span></p>
-      <div class="schedule-grid">
-        <div class="sched-h">Day</div>
-        <div class="sched-h">Injections</div>
-
-        <div class="day-cell">Monday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-tb">TB-500</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell">Tuesday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell">Wednesday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell">Thursday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-tb">TB-500</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell">Friday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell">Saturday</div>
-        <div class="inj-cell">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-
-        <div class="day-cell sunday-row">Sunday</div>
-        <div class="inj-cell sunday-row">
-          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-ret">Retatrutide</span></div>
-          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
-        </div>
-      </div>
-      <div class="tip" style="margin-top:14px;"><b>GH stack shortcut:</b> CJC (6 u) + Ipamorelin (6 u) in one syringe = 12 u, bedtime, fasted. · <b>BPC-157 &amp; TB-500</b> have no food restrictions. · <b>Retatrutide</b> same day every week, no fasting.</div>
-      <div class="source-note" style="margin-top:16px;">Personalised reference (90 kg male, recomp goal). Educational use only — not medical advice. Always consult a qualified healthcare professional.</div>
-    </div>
-
-  
     </div>
 
     <div class="proto-view" id="pv-dosage" hidden>
@@ -2157,23 +1944,11 @@
         <div class="dosage-section-title">📊 Quick Reference Summary</div>
         <div class="dosage-table-wrap">
           <table class="dosage-table quick-ref-table">
-            <thead><tr><th>Peptide</th><th>Vial Size</th><th>BAC Water</th><th>Concentration</th><th>Frequency</th><th>Starting Dose</th><th>Max Dose</th></tr></thead>
-            <tbody>
-              <tr><td>Retatrutide</td><td>10/20/30 mg†</td><td>3.0 mL</td><td>3.33–10 mg/mL</td><td>1×/week</td><td class="highlight">0.5 mg (15 units)</td><td>12 mg (120 units on 30 mg vial)</td></tr>
-              <tr><td>GLOW Stack</td><td>70 mg</td><td>10.0 mL ⭐</td><td>7.0 mg/mL</td><td>Daily</td><td class="highlight">700 mcg (10 units)</td><td>2,100 mcg (30 units)</td></tr>
-              <tr><td>Wolverine Stack (BPC+TB)</td><td>20 mg</td><td>3.0 mL</td><td>6.67 mg/mL</td><td>Daily</td><td class="highlight">500 mcg (7.5 units)</td><td>1,000 mcg (15 units)</td></tr>
-              <tr><td>CJC-1295 No DAC</td><td>10 mg</td><td>3.0 mL</td><td>3.33 mg/mL</td><td>1–3×/day (fasted)</td><td class="highlight">100 mcg (3 units)</td><td>300 mcg (9 units)</td></tr>
-              <tr><td>Ipamorelin</td><td>10 mg</td><td>3.0 mL</td><td>3.33 mg/mL</td><td>1–3×/day (fasted)</td><td class="highlight">200 mcg (6 units)</td><td>300 mcg (9 units)</td></tr>
-              <tr><td>Tirzepatide</td><td>10 mg</td><td>3.0 mL</td><td>3.33 mg/mL</td><td>1×/week</td><td class="highlight">2.5 mg (75 units)</td><td>15 mg (split; or stronger vial)</td></tr>
-              <tr><td>PT-141</td><td>10 mg</td><td>3.0 mL</td><td>3.33 mg/mL</td><td>As needed</td><td class="highlight">500 mcg</td><td>2,000 mcg</td></tr>
-              <tr><td>Melanotan II</td><td>10 mg</td><td>3.0 mL</td><td>3.33 mg/mL</td><td>Daily → 1–2×/week</td><td class="highlight">250 mcg</td><td>1,000–2,000 mcg</td></tr>
-              <tr><td>GHK-Cu</td><td>50 mg</td><td>3.0 mL</td><td>16.67 mg/mL</td><td>5×/week or 3×/week</td><td class="highlight">1.0 mg</td><td>2.0 mg</td></tr>
-              <tr><td>MOTS-C</td><td>20 mg</td><td>3.0 mL</td><td>6.67 mg/mL</td><td>Daily</td><td class="highlight">200 mcg</td><td>1,000 mcg</td></tr>
-              <tr><td>AOD-9604</td><td>5 mg</td><td>3.0 mL</td><td>1.67 mg/mL</td><td>Daily (fasted)</td><td class="highlight">300 mcg</td><td>500 mcg</td></tr>
-            </tbody>
+            <thead><tr><th>Peptide</th><th>Vial</th><th>BAC Water</th><th>Concentration</th><th>Frequency</th><th>First step</th><th>Top of ladder</th></tr></thead>
+            <tbody id="quick-ref-body"></tbody>
           </table>
         </div>
-        <div class="dosage-note" style="margin-top:10px;">⭐ <strong>GLOW Stack is the only peptide reconstituted with 10 mL BAC water.</strong> Every other peptide uses the standard 3 mL. The extra GLOW dilution is deliberate — the blend can sting noticeably at 3 mL; 10 mL reduces this significantly on injection.<br>† <strong>Retatrutide:</strong> comes in 10, 20 and 30 mg vials. Keep the water at 3 mL and step up to a stronger vial as you titrate — 10 mg (3.33 mg/mL) for 0.5–2 mg, 20 mg (6.67 mg/mL) for 3–6 mg, 30 mg (10 mg/mL) for 8–12 mg. This keeps every injection at a low unit count. See the full Retatrutide table above.</div>
+        <div class="dosage-note" style="margin-top:10px;">This table is generated from the same data as the Library and the Protocol Builder, so the units always match. ⭐ <strong>GLOW Stack is the only peptide mixed with 10 mL BAC water</strong> (less sting); everything else uses 3 mL. Retatrutide and Tirzepatide step up to stronger vials as the dose climbs, so each injection stays at or near one syringe.</div>
       </div>
 
       <hr class="dosage-divider" />
@@ -2198,7 +1973,7 @@
             </tbody>
           </table>
         </div>
-        <div class="dosage-note">Inject subcutaneously in the abdominal region each morning on an empty stomach for optimal lipolytic effect. Cycle: 8–12 weeks on, 4-week break. One 5 mg vial covers ~10 days at 500 mcg/day. Placebo-like safety profile in clinical trials.</div>
+        <div class="dosage-note">Inject subcutaneously in the abdominal region each morning on an empty stomach for optimal lipolytic effect. Cycle: 8–12 weeks on, 4-week break. One 5 mg vial covers ~10 days at 500 mcg/day. Placebo-like safety profile in clinical trials — but its Phase 2b obesity trials also failed to beat placebo on weight loss, so expect modest results. PepEdHub lists a flat 300 mcg/day with no step-up.</div>
       </div>
 
       <hr class="dosage-divider" />
@@ -2227,6 +2002,7 @@
           </table>
         </div>
         <div class="dosage-note">Titrate slowly — hold each dose for 2 weeks before escalating. One 20 mg vial covers ~20 days at the 1,000 mcg maintenance dose. Limited human clinical data available; based on research protocols. Monitor tolerance at each step.</div>
+        <div class="dosage-note danger">⚠️ <strong style="color:var(--accent3)">Sources disagree by more than 10×.</strong> This table is the conservative daily protocol. PepEdHub and many vendors list 5–10 mg, 2–3 times a week. No human dose of MOTS-C has been validated.</div>
       </div>
 
       <hr class="dosage-divider" />
@@ -2252,10 +2028,10 @@
             </tbody>
           </table>
         </div>
-        <div class="dosage-note danger">⚠️ <strong style="color:var(--accent3)">Research Only:</strong> SLU-PP-332 has <strong>not</strong> been tested in human subjects. All evidence is from murine (animal) models. This is for educational reference only — not for human consumption. Targets ERRα/δ/γ receptors to mimic endurance exercise at the cellular level.</div>
+        <div class="dosage-note danger">⚠️ <strong style="color:var(--accent3)">Research Only:</strong> SLU-PP-332 has <strong>not</strong> been tested in human subjects. All evidence is from murine (animal) models. This is for educational reference only — not for human consumption. Targets ERRα/δ/γ receptors to mimic endurance exercise at the cellular level. <strong>It is not a peptide</strong> — it is an oral small molecule in all published research, and no human dose exists by any route. The injectable figures above are vendor convention only.</div>
       </div>
 
-      <div class="source-note">Source: PeptideDosages.com — Educational reference only. Not medical advice. Research peptides not approved by the FDA (except bremelanotide/Vyleesi for HSDD). Consult a qualified healthcare professional before use.</div>
+      <div class="source-note">Source: PeptideDosages.com, cross-checked against PepEdHub.com (November 2026) — Educational reference only. Not medical advice. Research peptides not approved by the FDA (except bremelanotide/Vyleesi for HSDD). Consult a qualified healthcare professional before use.</div>
 
     </div>
   
@@ -2296,7 +2072,7 @@
             <span class="cycle-duration-val" style="color:#4ecdc4">4–8 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:33%;background:linear-gradient(90deg,#4ecdc4,#43e97b)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.25,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('BPC-157')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="repair">
@@ -2312,7 +2088,7 @@
             <span class="cycle-duration-val" style="color:#4ecdc4">4–8 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:33%;background:linear-gradient(90deg,#4ecdc4,#43e97b)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(2,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('TB-500')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="repair">
@@ -2328,7 +2104,7 @@
             <span class="cycle-duration-val" style="color:#4ecdc4">8–16 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:67%;background:linear-gradient(90deg,#4ecdc4,#43e97b)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(1,50,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('GHK-Cu')">→ Calculator</button></div>
         </div>
 
         <!-- ── GROWTH HORMONE ─────────────────────────────── -->
@@ -2345,7 +2121,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">10–30 days</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:18%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2361,7 +2137,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">4–6 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:25%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.05,1,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.05,1,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2377,7 +2153,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">8–16 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:67%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('CJC-1295')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2393,7 +2169,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">8–16 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:67%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('CJC-1295')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2409,7 +2185,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">8–16 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:67%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Ipamorelin')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2425,7 +2201,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">4–8 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:33%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="gh">
@@ -2441,7 +2217,7 @@
             <span class="cycle-duration-val" style="color:#6c63ff">12–24+ weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:100%;background:linear-gradient(90deg,#6c63ff,#a78bfa)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Tesamorelin')">→ Calculator</button></div>
         </div>
 
         <!-- ── FAT LOSS & METABOLIC ────────────────────────── -->
@@ -2451,14 +2227,14 @@
             <div class="cycle-icon">📉</div>
             <div><div class="cycle-name">Retatrutide</div><div class="cycle-purpose">Fat loss &amp; metabolic health</div></div>
           </div>
-          <div class="cycle-dose">1–8 mg/week (escalating) · SubQ</div>
+          <div class="cycle-dose">0.5–12 mg/week (escalating) · SubQ</div>
           <span class="cycle-badge" style="background:rgba(247,151,30,0.15);color:#f7971e">Fat Loss</span>
           <div class="cycle-duration-label">
             <span class="cycle-duration-text">Cycle length</span>
             <span class="cycle-duration-val" style="color:#f7971e">12–24+ weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:100%;background:linear-gradient(90deg,#f7971e,#ffd200)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(2,10,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Retatrutide')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="fatloss">
@@ -2467,14 +2243,14 @@
             <div class="cycle-icon">💉</div>
             <div><div class="cycle-name">Tirzepatide</div><div class="cycle-purpose">Fat loss &amp; glucose control</div></div>
           </div>
-          <div class="cycle-dose">2.5–10 mg/week · SubQ</div>
+          <div class="cycle-dose">2.5–15 mg/week · SubQ</div>
           <span class="cycle-badge" style="background:rgba(247,151,30,0.15);color:#f7971e">Fat Loss</span>
           <div class="cycle-duration-label">
             <span class="cycle-duration-text">Cycle length</span>
             <span class="cycle-duration-val" style="color:#f7971e">12–24+ weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:100%;background:linear-gradient(90deg,#f7971e,#ffd200)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(2.5,10,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Tirzepatide')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="fatloss">
@@ -2490,7 +2266,7 @@
             <span class="cycle-duration-val" style="color:#f7971e">12–24+ weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:100%;background:linear-gradient(90deg,#f7971e,#ffd200)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.5,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.5,5,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="fatloss">
@@ -2499,14 +2275,14 @@
             <div class="cycle-icon">🏹</div>
             <div><div class="cycle-name">AOD-9604</div><div class="cycle-purpose">Fat loss (targets fat cells)</div></div>
           </div>
-          <div class="cycle-dose">250–500 mcg/day · SubQ (fasted)</div>
+          <div class="cycle-dose">300–500 mcg/day · SubQ (fasted)</div>
           <span class="cycle-badge" style="background:rgba(247,151,30,0.15);color:#f7971e">Fat Loss</span>
           <div class="cycle-duration-label">
             <span class="cycle-duration-text">Cycle length</span>
             <span class="cycle-duration-val" style="color:#f7971e">8–12 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:50%;background:linear-gradient(90deg,#f7971e,#ffd200)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.3,5,3);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('AOD-9604')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="fatloss">
@@ -2515,14 +2291,14 @@
             <div class="cycle-icon">🔥</div>
             <div><div class="cycle-name">MOTS-C</div><div class="cycle-purpose">Metabolic &amp; mitochondrial support</div></div>
           </div>
-          <div class="cycle-dose">5–10 mg, 2–3×/week · SubQ or IV</div>
+          <div class="cycle-dose">0.2–1 mg/day here · others 5–10 mg 2–3×/wk</div>
           <span class="cycle-badge" style="background:rgba(247,151,30,0.15);color:#f7971e">Fat Loss</span>
           <div class="cycle-duration-label">
             <span class="cycle-duration-text">Cycle length</span>
             <span class="cycle-duration-val" style="color:#f7971e">4–8 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:33%;background:linear-gradient(90deg,#f7971e,#ffd200)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(5,20,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('MOTS-C')">→ Calculator</button></div>
         </div>
 
         <!-- ── LONGEVITY ───────────────────────────────────── -->
@@ -2539,7 +2315,7 @@
             <span class="cycle-duration-val" style="color:#43e97b">4–12 weeks (ongoing)</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:50%;background:linear-gradient(90deg,#43e97b,#4ecdc4)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(250,500,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(250,500,2);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="longevity">
@@ -2555,7 +2331,7 @@
             <span class="cycle-duration-val" style="color:#43e97b">10–20 days · 1–2×/year</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:12%;background:linear-gradient(90deg,#43e97b,#4ecdc4)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(5,50,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Epithalon')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="longevity">
@@ -2588,7 +2364,7 @@
             <span class="cycle-duration-val" style="color:#ff6b6b">2–4 weeks (blocks)</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:17%;background:linear-gradient(90deg,#ff6b6b,#f7971e)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.1,5,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="asneeded">
@@ -2604,7 +2380,7 @@
             <span class="cycle-duration-val" style="color:#ff6b6b">4–8 weeks</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:33%;background:linear-gradient(90deg,#ff6b6b,#f7971e)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.25,5,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.25,5,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="asneeded">
@@ -2620,7 +2396,7 @@
             <span class="cycle-duration-val" style="color:#ff6b6b">As needed (no cycle)</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:5%;background:linear-gradient(90deg,#ff6b6b,#f7971e)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(1,10,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('PT-141')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="asneeded">
@@ -2636,7 +2412,7 @@
             <span class="cycle-duration-val" style="color:#ff6b6b">2–4 wk loading → maintenance</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:17%;background:linear-gradient(90deg,#ff6b6b,#f7971e)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.5,10,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.5,10,3);switchTab('calc')">→ Calculator</button></div>
         </div>
 
         <div class="cycle-card" data-cat="asneeded">
@@ -2652,7 +2428,7 @@
             <span class="cycle-duration-val" style="color:#ff6b6b">1–4 wk loading → maintenance</span>
           </div>
           <div class="cycle-bar-track"><div class="cycle-bar-fill" style="width:17%;background:linear-gradient(90deg,#ff6b6b,#f7971e)"></div></div>
-          <div class="cycle-footer"><button class="cycle-use-btn" onclick="prefillCalc(0.25,10,2);switchTab('calc',document.querySelector('.tab-btn'))">→ Calculator</button></div>
+          <div class="cycle-footer"><button class="cycle-use-btn" onclick="loadPresetByName('Melanotan II')">→ Calculator</button></div>
         </div>
 
         <!-- ── BLENDS ──────────────────────────────────────── -->
@@ -2694,6 +2470,357 @@
     </div>
   
     </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 3 — VIAL TRACKER
+  ════════════════════════════════════════════════════════════════════ -->
+  <div id="tab-vials" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-vials" hidden>
+    <div class="card">
+      <div class="card-title">➕ Add Vial</div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label class="fld">Peptide Name</label>
+          <input type="text" id="v-name" placeholder="e.g. BPC-157" />
+        </div>
+        <div class="field">
+          <label class="fld">Vial Size (mg)</label>
+          <input type="number" id="v-vial-mg" placeholder="e.g. 5" min="0" step="0.1" />
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div class="field">
+          <label class="fld">BAC Water Added (mL)</label>
+          <input type="number" id="v-water-ml" placeholder="e.g. 2" min="0" step="0.1" />
+        </div>
+        <div class="field">
+          <label class="fld">Dose per Injection (mg)</label>
+          <input type="number" id="v-dose-mg" placeholder="e.g. 0.25" min="0" step="0.01" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label class="fld">Notes (optional)</label>
+        <input type="text" id="v-notes" placeholder="e.g. 2x daily, morning and evening" />
+      </div>
+      <button class="btn btn-primary" onclick="addVial()" style="margin-top:14px;">+ Add Vial to Tracker</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Active Vials</div>
+      <div id="vial-list" class="vial-list">
+        <div class="empty-state">
+          <div class="big">💊</div>
+          <div>No vials tracked yet. Add one above to get started.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TAB 4 — PROTOCOL (My Protocol · Dosage · Cycles)
+  ══════════════════════════════════════════════════════════════ -->
+  <div id="tab-protocols" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-protocols" hidden>
+
+    <!-- TODAY / NEXT INJECTION — always visible at the top of Plan -->
+    <div class="card" id="today-card">
+      <div class="card-title">📍 Today &mdash; <span id="today-name" style="color:var(--accent);"></span></div>
+      <div id="today-doses" class="today-doses"></div>
+      <div class="info-banner" id="today-tip" style="margin-top:12px;"></div>
+      <div class="today-src" id="today-src"></div>
+    </div>
+
+    <div class="proto-nav" role="tablist" aria-label="Plan views">
+      <button class="proto-viewbtn active" role="tab" aria-selected="true" data-view="build" onclick="showProtoView('build',this)">Build a Protocol</button>
+      <button class="proto-viewbtn" role="tab" aria-selected="false" data-view="mine" onclick="showProtoView('mine',this)">My Reference</button>
+    </div>
+
+    <div class="proto-view" id="pv-build">
+      <div class="card">
+        <div class="card-title">🎯 Build a Protocol</div>
+        <p class="b-intro">Choose what you want to achieve. The app picks the peptides, works out the syringe units for every dose step, lays out your week and explains how to titrate.</p>
+        <div class="b-step"><span class="b-num">1</span> Your goals <small>tap all that apply</small></div>
+        <div class="b-goals" id="b-goals"></div>
+        <div class="b-step"><span class="b-num">2</span> About you</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label class="fld" for="b-kg">Body weight (kg)</label>
+            <input type="number" id="b-kg" min="35" max="250" step="0.5" inputmode="decimal" oninput="setBuilderKg(this.value)" />
+          </div>
+          <div class="field" id="b-glp-row">
+            <label class="fld" for="b-glp">Weekly weight-loss injection</label>
+            <select id="b-glp" class="app-select" onchange="setBuilderGlp(this.value)">
+              <option value="Retatrutide">Retatrutide — strongest, still in trials</option>
+              <option value="Tirzepatide">Tirzepatide — FDA-approved, most evidence</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="b-output"></div>
+    </div>
+
+    <div class="proto-view" id="pv-mine" hidden>
+
+
+    <!-- Intro + profile -->
+    <div class="card">
+      <div class="card-title">🗓️ Protocol Reference</div>
+      <p class="proto-intro">Your personal dosage protocols, best injection times, and the full weekly schedule — all in one place. Tap <strong style="color:var(--primary)">→ Calculator</strong> on any peptide to pre-fill the main calc.</p>
+      <div class="profile-chips">
+        <div class="chip">Male <b>·</b> 90 kg</div>
+        <div class="chip">Gym <b>5–6×/wk</b></div>
+        <div class="chip">Weight <b>Stable</b></div>
+        <div class="chip">Bloodwork <b>Clear</b></div>
+        <div class="chip">Goal <b>Recomp &amp; Recovery</b></div>
+      </div>
+    </div>
+
+    <!-- BEST TIMES TO TAKE -->
+    <div class="card">
+      <div class="card-title">⏰ Best Times to Take</div>
+      <p class="proto-intro" style="margin-bottom:14px;">When to inject matters as much as how much. The GH stack is the only timing-critical one — it <strong style="color:#FFB74D">must be fasted at bedtime</strong>. Everything else is flexible.</p>
+      <div class="timing-grid">
+        <div class="timing-col">
+          <h4><span class="dot-am"></span>Morning</h4>
+          <div class="when">On waking / AM</div>
+          <ul>
+            <li><span class="pill-bpc">BPC-157</span><span class="tag">1st of 2 daily</span></li>
+            <li><span>GHK-Cu <span class="badge badge-pink" style="font-size:0.6rem;">GLOW</span></span><span class="tag">food-independent</span></li>
+            <li><span class="pill-cjc">CJC</span><span class="pill-ipa" style="margin-left:-2px;">+Ipa</span><span class="tag fast-flag">opt. fasted AM</span></li>
+          </ul>
+        </div>
+        <div class="timing-col">
+          <h4><span class="dot-day"></span>Daytime</h4>
+          <div class="when">Any time · no fasting</div>
+          <ul>
+            <li><span class="pill-tb">TB-500</span><span class="tag">2×/week</span></li>
+            <li><span class="pill-ret">Retatrutide</span><span class="tag">1×/week, same day</span></li>
+            <li><span class="pill-bpc">BPC-157</span><span class="tag">2nd dose (PM)</span></li>
+          </ul>
+        </div>
+        <div class="timing-col">
+          <h4><span class="dot-pm"></span>Pre-Bed <span class="fast-flag" style="font-size:0.62rem;">⚠ FASTED</span></h4>
+          <div class="when">2–3 hrs after last meal</div>
+          <ul>
+            <li><span class="pill-cjc">CJC-1295</span><span class="tag fast-flag">required</span></li>
+            <li><span class="pill-ipa">Ipamorelin</span><span class="tag fast-flag">required</span></li>
+            <li><span style="color:var(--text2);font-size:0.78rem;">→ mix in 1 syringe</span><span class="tag">12 units</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:14px;border-left:3px solid #FFB74D;">
+        <b>⚠ The one rule that matters most:</b> insulin from food competes with growth-hormone release. Eat well through the day, then inject the CJC-1295 + Ipamorelin stack at bedtime on an empty stomach (2–3 hrs fasted) so the GH pulse fires during deep sleep.
+      </div>
+    </div>
+
+    <!-- INDIVIDUAL PROTOCOLS -->
+    <div class="card">
+      <div class="card-title">💉 Individual Peptide Protocols</div>
+
+      <!-- Retatrutide -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:var(--primary);"></span><h3>Retatrutide</h3><span class="badge badge-purple">GLP-1 / GIP / Glucagon</span></div>
+        <div class="proto-note">At 90 kg with stable weight, <b>2–4 mg/week is the sensible ceiling</b> — metabolic benefit without the aggressive GI effects of clinical weight-loss doses (9–12 mg). Goal is recomposition, not weight reduction. <b>Reassess at 8 weeks.</b></div>
+        <table>
+          <thead><tr><th>Phase</th><th>Dose</th><th>Duration</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Start — tolerance</td><td class="hl">0.5 mg</td><td class="muted">Wk 1–2</td><td class="muted">Subcut, same day weekly</td></tr>
+            <tr><td>Titration 1</td><td class="hl">1.0 mg</td><td class="muted">Wk 3–4</td><td class="muted">Monitor GI tolerance</td></tr>
+            <tr><td>Titration 2</td><td class="hl">2.0 mg</td><td class="muted">Wk 5–8</td><td class="muted">Reassess end of Wk 8</td></tr>
+            <tr><td>Maintenance</td><td class="hl">2–4 mg</td><td class="muted">Ongoing</td><td class="muted">Adjust to response</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><b>Inject:</b> Subcut (abdomen/thigh/upper arm) · same day each week · no fasting · 30–60 min after a light meal reduces nausea during titration · keep protein ~<b>180 g/day</b> to protect muscle.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('Retatrutide',10,3,2)">+ Add to Tracker</button></div>
+      </div>
+
+      <div class="proto-divider"></div>
+
+      <!-- BPC-157 -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:var(--accent);"></span><h3>BPC-157</h3><span class="badge badge-teal">Repair &amp; Recovery</span></div>
+        <div class="proto-note">Ideal for <b>joint health, connective tissue repair and gut integrity</b> — highly relevant training 5–6 days/week. Works locally, so injection site matters.</div>
+        <table>
+          <thead><tr><th>Parameter</th><th>Recommendation</th></tr></thead>
+          <tbody>
+            <tr><td>Dose</td><td class="hl">250 mcg × 2 daily <span style="color:var(--text2);font-weight:400;">(500 mcg/day)</span></td></tr>
+            <tr><td>Timing</td><td>Morning + Evening</td></tr>
+            <tr><td>Injection</td><td>Subcut · 27–30 g needle</td></tr>
+            <tr><td>Site</td><td>Near problem area · else abdomen</td></tr>
+            <tr><td>Cycle</td><td class="hl">6–8 wks on → 4 wks off</td></tr>
+            <tr><td>BAC Water</td><td>3 mL per vial</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><b>Site tip:</b> For a specific joint/tendon issue, rotate injections near that site — BPC-157 has a strong local effect. TB-500 handles systemic coverage.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.25,5,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('BPC-157',5,3,0.25)">+ Add to Tracker</button></div>
+      </div>
+
+      <div class="proto-divider"></div>
+
+      <!-- TB-500 -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:var(--warning);"></span><h3>TB-500</h3><span class="badge badge-orange">Systemic Recovery</span></div>
+        <div class="proto-note">Works <b>systemically</b> — site doesn't need to be near the injury. Focus is systemic recovery, flexibility and connective-tissue resilience. 2.5 mg loading suits 90 kg; scaling to 5 mg is unnecessary here.</div>
+        <table>
+          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Loading</td><td class="hl">2.0–2.5 mg</td><td>2×/wk (Mon + Thu)</td><td class="muted">Wk 1–6</td></tr>
+            <tr><td>Maintenance</td><td class="hl">2.0 mg</td><td>1×/wk</td><td class="muted">Wk 7+</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><b>Inject:</b> Subcut · any site (systemic) · any time of day · no fasting · BAC Water 3 mL per vial.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(2.5,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('TB-500',10,3,2.5)">+ Add to Tracker</button></div>
+      </div>
+
+      <div class="proto-divider"></div>
+
+      <!-- CJC-1295 -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:#4FC3F7;"></span><h3>CJC-1295 (No DAC)</h3><span class="badge badge-sky">GHRH · GH Stack</span></div>
+        <div class="proto-note">A GHRH agonist — tells the pituitary to <b>release growth hormone</b>. Always stacked with Ipamorelin for a synergistic pulse. At 90 kg, <b>200 mcg is the sweet spot</b>. <b style="color:#FFB74D;">⚠ Fasting required</b> — carbs/fat before injection blunt the GH response.</div>
+        <table>
+          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Start</td><td class="hl">100 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 1–2</td></tr>
+            <tr><td>Titration</td><td class="hl">150 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 3–4</td></tr>
+            <tr><td>Maintenance</td><td class="hl">200 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 5–12</td></tr>
+          </tbody>
+        </table>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Vial / BAC</td><td class="hl">10 mg / 3 mL <span style="color:var(--text2);font-weight:400;">= 3,333 mcg/mL</span></td></tr>
+            <tr><td>U-100 units</td><td>100 mcg = 3 u · 150 = 4.5 u · <b>200 = 6 u</b></td></tr>
+            <tr><td>Cycle</td><td class="hl">8–12 wks on → 4–8 wks off</td></tr>
+          </tbody>
+        </table>
+        <div class="tip" style="border-left:3px solid #4FC3F7;"><b>⚠ Fasting rule:</b> inject at bedtime, ≥2–3 hrs after your last meal. Eat well during the day, then let the bedtime injection work in deep sleep.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('CJC-1295',10,3,0.2)">+ Add to Tracker</button></div>
+      </div>
+
+      <div class="proto-divider"></div>
+
+      <!-- Ipamorelin -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:#FFB74D;"></span><h3>Ipamorelin</h3><span class="badge badge-amber">GHRP · GH Stack</span></div>
+        <div class="proto-note">A selective GH-releasing peptide acting on a <b>different receptor</b> to CJC-1295 — together they produce a much larger combined GH pulse. Selective: doesn't meaningfully raise cortisol or prolactin. Same fasting rule.</div>
+        <table>
+          <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Start</td><td class="hl">100 mcg</td><td>Daily (with CJC)</td><td class="muted">Wk 1–2</td></tr>
+            <tr><td>Titration</td><td class="hl">150–200 mcg</td><td>Daily (with CJC)</td><td class="muted">Wk 3–4</td></tr>
+            <tr><td>Maintenance</td><td class="hl">200 mcg</td><td>Daily (bedtime)</td><td class="muted">Wk 5–12</td></tr>
+          </tbody>
+        </table>
+        <div class="tip" style="border-left:3px solid #FFB74D;"><b>GH Stack:</b> draw CJC-1295 200 mcg (6 u) + Ipamorelin 200 mcg (6 u) into the same U-100 syringe = <b>12 units total</b>. One bedtime injection, fasted. Vial 10 mg / 3 mL.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.2,10,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ Calculator</button><button class="proto-add" onclick="addProtocolVial('Ipamorelin',10,3,0.2)">+ Add to Tracker</button></div>
+      </div>
+    </div>
+
+    <!-- STACKS -->
+    <div class="card">
+      <div class="card-title">🧬 Signature Stacks</div>
+
+      <!-- WOLVERINE STACK -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:var(--accent);"></span><h3>Wolverine Stack</h3><span class="badge badge-teal">BPC-157 + TB-500</span></div>
+        <div class="proto-note">The classic <b>recovery &amp; healing</b> stack — BPC-157's local tissue repair paired with TB-500's systemic reach. Together they cover tendons, ligaments, muscle and gut. The go-to for injury rehab and hard training blocks.</div>
+        <table>
+          <thead><tr><th>Component</th><th>Dose</th><th>Timing</th><th>Frequency</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill-bpc">BPC-157</span></td><td class="hl">250 mcg ×2</td><td>AM + PM, 8–12 h apart</td><td>Daily</td></tr>
+            <tr><td><span class="pill-tb">TB-500</span></td><td class="hl">2.0–2.5 mg</td><td>Any time, no fasting</td><td>2×/wk loading → 1×/wk</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><b>Cycle:</b> run 6–8 weeks, then 4 weeks off. <b>Best times:</b> BPC-157 morning &amp; evening; TB-500 whenever convenient (Mon + Thu pairs well). Neither needs fasting — keep them separate from the bedtime GH stack only for injection comfort, not for efficacy. <b>Note:</b> BPC-157 is WADA-banned — avoid if drug-tested.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="prefillCalc(0.25,5,3);switchTab('calc',document.getElementById('tabbtn-calc'))">→ BPC in Calculator</button><button class="proto-add" onclick="addProtocolVial('BPC-157',5,3,0.25)">+ Add to Tracker</button></div>
+      </div>
+
+      <div class="proto-divider"></div>
+
+      <!-- GLOW STACK -->
+      <div class="proto-sec">
+        <div class="proto-head"><span class="proto-dot" style="background:#FF79C6;"></span><h3>GLOW Stack</h3><span class="badge badge-pink">GHK-Cu + TB-500 + BPC-157</span></div>
+        <div class="proto-note">The <b>skin, hair &amp; aesthetic recovery</b> stack. GHK-Cu drives collagen, skin quality and hair, while TB-500 + BPC-157 handle tissue repair. Often sold as a single blended 70 mg vial — reconstitute once, draw one shot.</div>
+        <table>
+          <thead><tr><th>Component</th><th>Typical share (70 mg vial)</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><span style="color:#FF79C6;font-weight:600;">GHK-Cu</span></td><td class="hl">50 mg</td><td class="muted">Collagen, skin, hair</td></tr>
+            <tr><td><span class="pill-tb">TB-500</span></td><td class="hl">10 mg</td><td class="muted">Systemic repair</td></tr>
+            <tr><td><span class="pill-bpc">BPC-157</span></td><td class="hl">10 mg</td><td class="muted">Local tissue repair</td></tr>
+          </tbody>
+        </table>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Dose</td><td class="hl">~700 mcg blend / day (10 units)</td></tr>
+            <tr><td>Best time</td><td>Evening preferred (GHK-Cu can be mildly stimulating) · no fasting</td></tr>
+            <tr><td>Cycle</td><td class="hl">4–8 wks on → 4 wks off</td></tr>
+            <tr><td>BAC Water</td><td>10 mL per 70 mg vial (reduces sting)</td></tr>
+          </tbody>
+        </table>
+        <div class="tip" style="border-left:3px solid #FF79C6;"><b>Heads-up:</b> GHK-Cu has a deep blue colour — normal, that's the copper. Inject subcut and rotate sites. Because it's a fixed blend, use the <b>Blend</b> mode in the Calculator to dial the exact units.</div>
+        <div class="proto-actions"><button class="proto-use" onclick="switchTab('calc',document.getElementById('tabbtn-calc'));setTimeout(()=>{var b=document.querySelectorAll('.mode-btn'); if(b[1]) switchCalcMode('blend',b[1]);},120)">→ Blend Calculator</button><button class="proto-add" onclick="addProtocolVial('GLOW Blend',70,10,0.7)">+ Add to Tracker</button></div>
+      </div>
+    </div>
+
+    <!-- WEEKLY SCHEDULE -->
+    <div class="card">
+      <div class="card-title">📅 Combined Weekly Schedule</div>
+      <p class="proto-intro" style="margin-bottom:14px;">All five running together. BPC-157 daily (AM + PM); TB-500 twice weekly; CJC + Ipamorelin daily at bedtime (fasted); Retatrutide once weekly on Sunday. <span style="color:#FFB74D;">⚠ GH stack = fasted bedtime only.</span></p>
+      <div class="schedule-grid">
+        <div class="sched-h">Day</div>
+        <div class="sched-h">Injections</div>
+
+        <div class="day-cell">Monday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-tb">TB-500</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell">Tuesday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell">Wednesday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell">Thursday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-tb">TB-500</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell">Friday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell">Saturday</div>
+        <div class="inj-cell">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+
+        <div class="day-cell sunday-row">Sunday</div>
+        <div class="inj-cell sunday-row">
+          <div class="inj-row"><span class="pill-bpc">BPC-157</span><span class="tlabel">(AM)</span><span class="sep">·</span><span class="pill-bpc">BPC-157</span><span class="tlabel">(PM)</span><span class="sep">·</span><span class="pill-ret">Retatrutide</span></div>
+          <div class="inj-row"><span class="pill-cjc">CJC</span><span class="sep">+</span><span class="pill-ipa">Ipamorelin</span><span class="tlabel">(bedtime, fasted)</span></div>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:14px;"><b>GH stack shortcut:</b> CJC (6 u) + Ipamorelin (6 u) in one syringe = 12 u, bedtime, fasted. · <b>BPC-157 &amp; TB-500</b> have no food restrictions. · <b>Retatrutide</b> same day every week, no fasting.</div>
+      <div class="source-note" style="margin-top:16px;">Personalised reference (90 kg male, recomp goal). Educational use only — not medical advice. Always consult a qualified healthcare professional.</div>
+    </div>
+
+  
+    </div>
+
 
   </div>
 
@@ -2848,7 +2975,7 @@ const PRESETS = [
   { name:"TB-500",        full:"Thymosin Beta-4",                           type:"Recovery/Anti-inflammatory",  cat:"Recovery & Repair",       tip:"Systemic recovery, flexibility and connective-tissue resilience.",            vial:10, water:3,  dose:2.0,  doseRange:"2–2.5 mg",       freq:"2x weekly (loading)",route:"Subcutaneous",          storage:"Refrigerate; use within 4 weeks",  notes:"Systemic recovery peptide. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 2 mg dose = 60 units, 2.5 mg = 75 units. Larger injection volumes are normal for TB-500." },
   { name:"CJC-1295",     full:"CJC-1295 No DAC",                           type:"GH Secretagogue / GHRH",      cat:"Body Comp",               tip:"GHRH analogue — boosts natural growth-hormone release.",                      vial:10, water:3,  dose:0.2,  doseRange:"0.1–0.3 mg",    freq:"1–3x daily (fasted)", route:"Subcutaneous",         storage:"Refrigerate; use within 4 weeks",  notes:"GHRH analogue (No DAC = short-acting). 10 mg vial + 3 mL BAC water = 3.33 mg/mL (3,333 mcg/mL). 100 mcg dose = 3 units, 200 mcg = 6 units, 300 mcg = 9 units. Take fasted, 30 min before sleep or training. Commonly stacked with Ipamorelin 1:1 for amplified GH pulse." },
   { name:"Ipamorelin",    full:"Ipamorelin",                                type:"GH Secretagogue",             cat:"Body Comp",               tip:"Selective GH secretagogue; pairs with CJC-1295.",                             vial:10, water:3,  dose:0.2,  doseRange:"0.2–0.3 mg",    freq:"1–3x daily (fasted)", route:"Subcutaneous",         storage:"Refrigerate; use within 4 weeks",  notes:"Selective GH secretagogue with minimal side effects. 10 mg vial + 3 mL BAC water = 3.33 mg/mL (3,333 mcg/mL). 200 mcg dose = 6 units, 300 mcg dose = 9 units. Best taken fasted — ideally 30 min before sleep or training. Stack with CJC-1295 for synergistic GH release." },
-  { name:"Tesamorelin",   full:"Tesamorelin",                               type:"GHRH / Visceral Fat",         cat:"Body Comp",               tip:"GHRH analogue that targets visceral (belly) fat.",                            vial:2,  water:3,  dose:2.0,  doseRange:"2 mg/day",       freq:"Once daily",         route:"Subcutaneous (abdomen)",storage:"Refrigerate; use within 3 weeks",  notes:"FDA-approved for HIV-associated lipodystrophy. Reduces visceral adipose tissue." },
+  { name:"Tesamorelin",   full:"Tesamorelin (Egrifta)",                     type:"GHRH / Visceral Fat",         cat:"Body Comp",               tip:"GHRH analogue with trial evidence for reducing visceral (belly) fat.",       vial:10, water:3,  dose:1.0,  doseRange:"1–2 mg/day",     freq:"Once daily (bedtime)",route:"Subcutaneous (abdomen)",storage:"Refrigerate; use within 3 weeks",  notes:"The only peptide here with randomised-trial evidence for visceral fat: about 15–18% less over 26 weeks in HIV-lipodystrophy trials, which is its one approved use. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 1 mg = 30 units, 2 mg = 60 units. It is a GHRH analogue like CJC-1295, so use one or the other, not both. The fat returns after stopping." },
   { name:"Sermorelin",    full:"Sermorelin",                                type:"GHRH Analogue",               cat:"Body Comp",               tip:"GHRH analogue — gentle natural GH support at bedtime.",                       vial:3,  water:3,  dose:0.2,  doseRange:"0.2–0.5 mg",    freq:"Once daily (bedtime)",route:"Subcutaneous",         storage:"Refrigerate; use within 30 days",  notes:"Best taken on an empty stomach at bedtime. Stimulates natural GH release." },
   { name:"Selank",        full:"Selank (Anxiolytic Nootropic)",             type:"Nootropic / Anxiolytic",      cat:"Cognitive",               tip:"Anxiolytic nootropic — calm focus and stress resilience.",                    vial:10, water:3,  dose:0.3,  doseRange:"250–500 mcg",    freq:"Once daily",         route:"Subcutaneous or intranasal", storage:"Refrigerate; use within 3–4 weeks", notes:"Synthetic analogue of the immunopeptide tuftsin with anxiolytic and nootropic effects — eases anxiety and supports calm focus without sedation. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 250 mcg = 7.5 units, 500 mcg = 15 units. Commonly run 4 weeks on / 4 weeks off. Also available as a nasal spray." },
   { name:"Semax",         full:"Semax (Nootropic / Neuroprotective)",       type:"Nootropic / Neuroprotective", cat:"Cognitive",               tip:"Nootropic — focus, memory and neuroprotection.",                              vial:10, water:3,  dose:0.3,  doseRange:"200–600 mcg",    freq:"1–2x daily",         route:"Subcutaneous or intranasal", storage:"Refrigerate; use within 3–4 weeks", notes:"ACTH(4–10) fragment with nootropic and neuroprotective effects — supports focus, memory and BDNF. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 300 mcg = 9 units, 600 mcg = 18 units. Take in the morning / early day to avoid disrupting sleep. Also available as a nasal spray." },
@@ -2861,16 +2988,20 @@ const PRESETS = [
   { name:"PT-141",        full:"PT-141 (Bremelanotide)",                    type:"Sexual Health",               cat:"Reproduction & Tanning",  tip:"Bremelanotide — libido and sexual arousal, on-demand.",                       vial:10, water:3,  dose:0.5,  doseRange:"0.5–2 mg",       freq:"As needed",          route:"Subcutaneous",          storage:"Refrigerate after reconstitution", notes:"Use 45–90 min before. Start low to assess tolerance. Can cause flushing and nausea." },
 ];
 
+const CAT_ORDER = ['Weight Management', 'Body Comp', 'Recovery & Repair', 'Longevity & Skin Care', 'Cognitive', 'Reproduction & Tanning'];
 function renderPeptidePills() {
   const el = document.getElementById('peptide-pills-list');
-  el.innerHTML = PRESETS.map((p, i) => {
-    const tip = p.cat ? `${p.cat} — ${p.tip || p.type}` : (p.tip || p.type || '');
-    return `<button class="peptide-pill" onclick="showPeptide(${i})" id="ppill-${i}" data-tip="${tip}" title="${tip}">${p.name}</button>`;
+  el.innerHTML = CAT_ORDER.map(cat => {
+    const pills = PRESETS.map((p, i) => ({ p, i })).filter(x => x.p.cat === cat).map(({ p, i }) => {
+      const tip = `${p.cat} — ${p.tip || p.type}`;
+      return `<button class="peptide-pill" onclick="showPeptide(${i})" id="ppill-${i}" data-tip="${tip}" title="${tip}">${p.name}</button>`;
+    }).join('');
+    return pills ? `<div class="pep-group-label">${cat}</div>${pills}` : '';
   }).join('');
 }
 
 function showPeptide(idx) {
-  document.querySelectorAll('.peptide-pill').forEach((el,i) => el.classList.toggle('active', i===idx));
+  document.querySelectorAll('.peptide-pill').forEach(el => el.classList.toggle('active', el.id === 'ppill-' + idx));
   const p = PRESETS[idx];
   const concMgMl = (p.vial / p.water).toFixed(2);
   const units = fmt((p.dose / p.vial * p.water) * 100);
@@ -2882,6 +3013,7 @@ function showPeptide(idx) {
       <div style="font-size:1.1rem;font-weight:700;">${p.name} <span class="tag tag-blue" style="margin-left:6px;">${p.type}</span>${p.cat ? `<span class="pep-cat-chip">${p.cat}</span>` : ''}</div>
       <div style="font-size:0.82rem;color:var(--text2);margin-top:3px;">${p.full}</div>
       ${p.tip ? `<div style="font-size:0.82rem;color:var(--ink-muted);margin-top:6px;">${p.tip}</div>` : ''}
+      ${p.ev ? `<div style="font-size:0.8rem;color:var(--text2);margin-top:8px;">${evChip(p)} ${p.evNote || ''}</div>` : ''}
     </div>
     <div class="result-stats" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px;">
       <div class="stat-box"><div class="stat-label">Typical Vial Size</div><div class="stat-val" style="font-size:1rem;">${p.vial} mg</div></div>
@@ -2893,28 +3025,26 @@ function showPeptide(idx) {
     </div>
     <div class="info-banner" style="margin-bottom:12px;">🗓 <strong>Storage:</strong> ${p.storage}</div>
     <div class="info-banner" style="margin-bottom:14px;">📝 ${p.notes}</div>
+    ${p.caution ? `<div class="caution-banner">⚠️ ${p.caution}</div>` : ''}
+    ${p.ladder ? `<div class="protocol-label">Dose ladder — what to draw</div>${ladderTable(p)}
+      <div style="font-size:0.8rem;color:var(--text2);margin:10px 0 14px;line-height:1.5;"><b style="color:var(--ink)">When:</b> ${p.timing || p.freq}<br><b style="color:var(--ink)">Cycle:</b> ${p.cycle || '—'}${p.step ? `<br><b style="color:var(--ink)">Step up:</b> no sooner than every ${p.step}` : ''}</div>` : ''}
     <button class="btn btn-primary" onclick="loadPresetInCalc(${idx})">💉 Load into Calculator</button>
   `;
 }
 
-function loadPresetInCalc(idx) {
-  const p = PRESETS[idx];
-  // Switch tab
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-calc').classList.add('active');
-  document.querySelectorAll('.tab-btn')[0].classList.add('active');
-  // Clear all pills
+function loadPresetInCalc(idx, dose, vial) {
+  const p = PRESETS[idx]; if (!p) return;
+  const d = dose || p.dose, v = vial || p.vial;
+  switchTab('calc');
+  switchCalcMode('single', document.querySelector('.mode-btn'));
   ['dose-pills','strength-pills','water-pills'].forEach(id =>
-    document.getElementById(id).querySelectorAll('.pill').forEach(pl => pl.classList.remove('active'))
-  );
+    document.getElementById(id).querySelectorAll('.pill').forEach(pl => pl.classList.remove('active')));
   ['dose-custom','strength-custom','water-custom'].forEach(id => document.getElementById(id).value = '');
-  // Set state
-  state.dose = p.dose; state.strength = p.vial; state.water = p.water;
-  // Highlight matching pills or fill custom
-  setPillOrCustom('dose-pills',     'dose-custom',     DOSE_OPTS,     p.dose,    'dose');
-  setPillOrCustom('strength-pills', 'strength-custom', STRENGTH_OPTS, p.vial,    'strength');
-  setPillOrCustom('water-pills',    'water-custom',    WATER_OPTS,    p.water,   'water');
+  state.dose = d; state.strength = v; state.water = p.water;
+  setPillOrCustom('dose-pills',     'dose-custom',     DOSE_OPTS,     d,       'dose');
+  setPillOrCustom('strength-pills', 'strength-custom', STRENGTH_OPTS, v,       'strength');
+  setPillOrCustom('water-pills',    'water-custom',    WATER_OPTS,    p.water, 'water');
+  const qs = document.getElementById('calc-quick'); if (qs) qs.value = String(idx);
   calculate();
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -3072,18 +3202,19 @@ function switchTab(name, btn) {
   btn.setAttribute('aria-selected', 'true');
   btn.setAttribute('tabindex', '0');
   moveTabIndicator(btn);
-  if (name === 'protocols') renderToday();
+  if (name === 'protocols') { renderToday(); renderGoals(); }
 }
 
 // ─── PROTOCOL SUB-VIEWS (My Protocol / Dosage / Cycles) ────────────────
-function showProtoView(view, btn) {
-  document.querySelectorAll('#tab-protocols .proto-view').forEach(el => el.hidden = true);
+function showProtoView(view) {
   const target = document.getElementById('pv-' + view);
-  if (target) target.hidden = false;
-  document.querySelectorAll('#tab-protocols .proto-viewbtn').forEach(b => {
-    b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+  if (!target) return;
+  const tab = target.closest('.tab-content');
+  tab.querySelectorAll('.proto-view').forEach(el => { el.hidden = (el !== target); });
+  tab.querySelectorAll('.proto-viewbtn').forEach(b => {
+    const on = b.dataset.view === view;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
 }
 
 // ─── TODAY / NEXT-INJECTION SURFACE (driven by the weekly schedule) ────
@@ -3100,24 +3231,6 @@ function dosesForDay(d) {
   if (d === 1 || d === 4) rows.splice(2, 0, { slot: 'Any time', names: 'TB-500', fasted: false }); // Mon/Thu
   if (d === 0) rows.splice(rows.length - 1, 0, { slot: 'Any time', names: 'Retatrutide', fasted: false }); // Sun
   return rows;
-}
-function renderToday() {
-  const wrap = document.getElementById('today-doses');
-  const nameEl = document.getElementById('today-name');
-  const tipEl = document.getElementById('today-tip');
-  if (!wrap) return;
-  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const d = new Date().getDay();
-  if (nameEl) nameEl.textContent = days[d];
-  const rows = dosesForDay(d);
-  wrap.innerHTML = rows.map(r =>
-    `<div class="today-row${r.fasted ? ' fasted' : ''}">` +
-      `<span class="tslot">${r.slot}</span>` +
-      `<span class="tnames">${r.names}</span>` +
-      (r.fasted ? `<span class="tflag">⚠ fasted</span>` : '') +
-    `</div>`
-  ).join('');
-  if (tipEl) tipEl.innerHTML = '<b>Reminder:</b> the bedtime GH stack must be injected fasted — at least 2–3 hrs after your last meal.';
 }
 
 // ─── ADD A PROTOCOL PEPTIDE STRAIGHT TO THE VIAL TRACKER ───────────────
@@ -3475,10 +3588,502 @@ function prefillCalc(dose, strength, water) {
   }, 50);
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════
+// v9 — SINGLE SOURCE OF TRUTH
+// Every titration ladder, evidence level and schedule lives here and is
+// merged onto PRESETS. The Library cards, Quick Reference table, Protocol
+// Builder and Today card are all generated from it, so units can never
+// disagree between screens. Units are always computed, never typed.
+// ═══════════════════════════════════════════════════════════════════════
+const EV = {
+  approved:    ['FDA-approved drug',          'ev-approved'],
+  trials:      ['Human trials · unapproved',  'ev-trials'],
+  limited:     ['Limited human data',         'ev-limited'],
+  preclinical: ['Animal data only',           'ev-preclinical'],
+};
+const L = (p, d, n, v) => ({ p, d, n: n || '', v: v || null });   // ladder step: phase, dose mg, note, vial override
+const PEP_EXTRA = {
+  "Retatrutide": { ev:'trials', step:'4 weeks',
+    evNote:'Phase 2 and 3 trials (Eli Lilly). Not approved in any country yet. Trial arms were 1, 4, 8 and 12 mg weekly.',
+    timing:'Once weekly, same day each week, any time. No fasting.', cycle:'Ongoing — trials ran 48 to 68+ weeks',
+    sched:{ days:[0], slot:'Any time' },
+    ladder:[ L('Wk 1–2',0.5,'Tolerance check'), L('Wk 3–4',1), L('Wk 5–8',2,'Reassess — many stop climbing here'),
+             L('Wk 9–12',4,'Switch to 20 mg vial',20), L('Wk 13–16',6,'',20), L('Wk 17–20',8,'Switch to 30 mg vial',30),
+             L('Wk 21–24',10,'',30), L('Trial maximum',12,'Just over one syringe',30) ] },
+  "Tirzepatide": { ev:'approved', step:'4 weeks',
+    evNote:'Approved as Mounjaro / Zepbound. A research vial is not the approved pen product.',
+    timing:'Once weekly, same day each week, any time. No fasting.', cycle:'Ongoing',
+    sched:{ days:[0], slot:'Any time' },
+    ladder:[ L('Wk 1–4',2.5,'Label starting dose'), L('Wk 5–8',5,'Switch to 30 mg vial',30), L('Wk 9–12',7.5,'',30),
+             L('Wk 13–16',10,'',30), L('Wk 17–20',12.5,'Switch to 60 mg vial',60), L('Wk 21+',15,'Label maximum',60) ] },
+  "Wolverine Stack": { ev:'preclinical', evNote:'No controlled human trials of either peptide or the combination.',
+    timing:'Once daily, any time. No fasting.', cycle:'4–8 weeks on, then 4–6 weeks off',
+    sched:{ days:'all', slot:'Any time' },
+    ladder:[ L('Wk 1–2',0.5,'≈250 mcg of each'), L('Wk 3–4',0.667,'≈333 mcg of each'), L('Wk 5–8',1,'≈500 mcg of each') ] },
+  "GLOW Stack": { ev:'preclinical', evNote:'No human study of the blend. GHK-Cu human data is topical only.',
+    caution:'Do not use with Wilson’s disease or copper sensitivity, active cancer, or in pregnancy.',
+    timing:'Once daily, evening preferred. No fasting.', cycle:'8–12 weeks on, 4 weeks off',
+    sched:{ days:'all', slot:'Evening' },
+    ladder:[ L('Wk 1–2',0.7,'Start'), L('Wk 3–4',1.05), L('Wk 5–8',1.4,'Maintenance'), L('Wk 9–12 (optional)',2.1) ] },
+  "BPC-157": { ev:'preclinical',
+    evNote:'35 of 36 published studies are animal work. No approved human dose. Banned by WADA.',
+    timing:'Morning and evening, 8–12 h apart. Inject near the problem area, otherwise abdomen.', cycle:'4–8 weeks on, 4 weeks off',
+    sched:{ days:'all', slots:['Morning','Evening'] },
+    ladder:[ L('Wk 1–4',0.25,'Twice daily (500 mcg/day)'), L('Wk 5–8',0.25,'Once or twice daily'), L('Higher option',0.5,'Once daily') ] },
+  "TB-500": { ev:'preclinical',
+    evNote:'TB-500 is a fragment of thymosin beta-4. No human trial of the fragment exists. Banned by WADA.',
+    timing:'Any time, any site (works systemically). No fasting.', cycle:'6 weeks loading, then weekly; stop by week 12',
+    sched:{ days:[1,4], slot:'Any time' },
+    ladder:[ L('Loading wk 1–6',2.5,'Twice a week (Mon + Thu)'), L('Maintenance wk 7+',2,'Once a week') ] },
+  "CJC-1295": { ev:'limited', step:'2 weeks',
+    evNote:'Small human studies show GH and IGF-1 rise. No trials showing muscle or fat outcomes.',
+    timing:'Bedtime, fasted — at least 2–3 h after your last meal.', cycle:'8–12 weeks on, 4–8 weeks off',
+    sched:{ days:'all', slot:'Bedtime', fasted:true },
+    ladder:[ L('Wk 1–2',0.1), L('Wk 3–4',0.15), L('Wk 5–12',0.2,'Usual maintenance'), L('Upper limit',0.3) ] },
+  "Ipamorelin": { ev:'limited', step:'2 weeks',
+    evNote:'Human pharmacology studies only. No trials showing muscle or fat outcomes.',
+    timing:'Bedtime, fasted — at least 2–3 h after your last meal. Same syringe as CJC-1295 or Tesamorelin.', cycle:'8–12 weeks on, 4–8 weeks off',
+    sched:{ days:'all', slot:'Bedtime', fasted:true },
+    ladder:[ L('Wk 1–2',0.1), L('Wk 3–4',0.15), L('Wk 5–12',0.2,'Usual maintenance'), L('Upper limit',0.3) ] },
+  "Tesamorelin": { ev:'approved', step:'2 weeks',
+    evNote:'Approved (Egrifta) only for abdominal fat in HIV lipodystrophy. Any other use is off-label.',
+    caution:'Raises IGF-1 and can raise blood glucose. Not for anyone with active cancer. Check fasting glucose / HbA1c and IGF-1 before starting and at about 12 weeks.',
+    timing:'Once daily at bedtime, ideally 2 h after food. Abdomen.', cycle:'12–26 weeks. Trials ran 26 weeks; the fat returns after stopping.',
+    sched:{ days:'all', slot:'Bedtime', fasted:true },
+    ladder:[ L('Wk 1–2',1,'Ease in'), L('Wk 3–26',2,'Dose used in the trials') ] },
+  "Sermorelin": { ev:'limited', step:'2 weeks',
+    evNote:'Formerly approved for GH-deficiency testing and treatment; the brand was discontinued.',
+    timing:'Bedtime, empty stomach.', cycle:'3–6 months, then reassess',
+    sched:{ days:'all', slot:'Bedtime', fasted:true },
+    ladder:[ L('Wk 1–2',0.2), L('Wk 3–4',0.3), L('Wk 5+',0.5,'Upper limit') ] },
+  "Selank": { ev:'limited', evNote:'A few small Russian trials. Not approved by the FDA.',
+    timing:'Morning. Also sold as a nasal spray.', cycle:'2–4 weeks on, 1–2 weeks off',
+    sched:{ days:'all', slot:'Morning' },
+    ladder:[ L('Wk 1',0.25), L('Wk 2–4',0.5) ] },
+  "Semax": { ev:'limited', evNote:'Russian clinical use; little independent trial data. Not approved by the FDA.',
+    timing:'Morning or early afternoon — not in the evening.', cycle:'2–4 weeks on, 1–2 weeks off',
+    sched:{ days:'all', slot:'Morning' },
+    ladder:[ L('Wk 1',0.3), L('Wk 2–4',0.6) ] },
+  "MOTS-C": { ev:'preclinical', step:'2 weeks',
+    evNote:'No completed human trial of MOTS-C itself.',
+    caution:'<b>Sources disagree by more than 10×.</b> This ladder (200–1,000 mcg daily) is the conservative one. PepEdHub and many vendors list 5–10 mg, 2–3 times a week. Neither is validated in humans.',
+    timing:'Once daily, morning.', cycle:'4–8 weeks on, 2–4 weeks off',
+    sched:{ days:'all', slot:'Morning' },
+    ladder:[ L('Wk 1–2',0.2), L('Wk 3–4',0.4), L('Wk 5–6',0.6), L('Wk 7–8',0.8), L('Wk 9+',1,'Maintenance') ] },
+  "GHK-Cu": { ev:'limited', evNote:'Human data is for topical use. Injected use rests on animal and lab work.',
+    caution:'Do not use with Wilson’s disease or copper sensitivity, active cancer, or in pregnancy.',
+    timing:'Evening, 5 days a week. No fasting.', cycle:'4–8 weeks on (up to 12), 4 weeks off',
+    sched:{ days:[1,2,3,4,5], slot:'Evening' },
+    ladder:[ L('Wk 1–4',1), L('Wk 5–8',1.5), L('Wk 9–12',2) ] },
+  "Epithalon": { ev:'limited', evNote:'Small Russian studies only; longevity claims are unproven.',
+    timing:'Bedtime, at least 2 h after food.', cycle:'One 10–20 day course, repeated every 4–6 months',
+    sched:{ days:'all', slot:'Bedtime', note:'10–20 day course only' },
+    ladder:[ L('20-day course',5,'Daily for 20 days'), L('10-day course',10,'Daily for 10 days') ] },
+  "AOD-9604": { ev:'trials',
+    evNote:'Reached Phase 2b for obesity and did not beat placebo. Safe in trials, but efficacy was not shown.',
+    caution:'The obesity trials failed on efficacy, so expect little. PepEdHub lists a flat 300 mcg/day with no step-up.',
+    timing:'Morning, fasted.', cycle:'8–12 weeks on, 4 weeks off',
+    sched:{ days:'all', slot:'Morning', fasted:true },
+    ladder:[ L('Wk 1–4',0.3), L('Wk 5–12',0.5) ] },
+  "SLU-PP-332": { ev:'preclinical', evNote:'Mouse studies only. Never tested in humans.',
+    caution:'<b>Not a peptide and not designed for injection.</b> It is an oral small molecule in all published research, and no human dose exists by any route. The figures here are vendor convention only.',
+    timing:'—', cycle:'—',
+    ladder:[ L('Wk 1–2',0.25,'Twice daily'), L('Wk 3–4',0.375,'Twice daily'), L('Wk 5–8',0.5,'Twice daily') ] },
+  "Melanotan II": { ev:'limited', evNote:'Small early studies. Unapproved; regulators in several countries warn against it.',
+    caution:'Can darken moles — get a skin check first and watch for changes. Do not exceed 1 mg a day. Avoid with uncontrolled blood pressure.',
+    timing:'Evening (nausea is common early on).', cycle:'Loading 1–2 weeks, then only as needed',
+    ladder:[ L('Wk 1',0.25), L('Wk 2',0.5), L('Wk 3',0.75), L('Wk 4–8',1,'Do not exceed') ] },
+  "PT-141": { ev:'approved', evNote:'Approved (Vyleesi) for low sexual desire in premenopausal women. Use in men is off-label.',
+    caution:'Raises blood pressure for a few hours — not for uncontrolled hypertension. Nausea affects about 4 in 10 users.',
+    timing:'At least 45 minutes before. Maximum one dose in 24 hours and 8 a month.', cycle:'As needed — not a daily peptide',
+    ladder:[ L('First use',0.5,'Tolerance test'), L('Typical',1), L('Label dose',1.75,'Maximum') ] },
+};
+PRESETS.forEach(p => Object.assign(p, PEP_EXTRA[p.name] || {}));
+
+const pepByName = n => PRESETS.find(p => p.name === n);
+const pepIdx    = n => PRESETS.findIndex(p => p.name === n);
+const doseLabel = mg => mg < 1 ? fmt(Math.round(mg * 1000)) + ' mcg' : fmt(mg) + ' mg';
+const stepVial  = (p, s) => s.v || p.vial;
+const stepUnits = (p, s) => s.d / (stepVial(p, s) / p.water) * 100;
+const round1    = u => Math.round(u * 10) / 10;
+function unitsHtml(u) {
+  const r = fmt(round1(u));
+  return u > 100.5 ? `${r} units <span class="split-flag">split into ${Math.ceil(u / 100)}</span>` : `${r} units`;
+}
+function evChip(p) { const e = EV[p.ev]; return e ? `<span class="ev ${e[1]}">${e[0]}</span>` : ''; }
+function ladderTable(p) {
+  if (!p.ladder) return '';
+  const multiVial = p.ladder.some(s => s.v && s.v !== p.vial);
+  return `<div class="dosage-table-wrap"><table class="dosage-table">
+    <thead><tr><th>Phase</th><th>Dose</th>${multiVial ? '<th>Vial</th>' : ''}<th>Draw to</th><th>Volume</th><th>Notes</th></tr></thead>
+    <tbody>${p.ladder.map(s => { const u = stepUnits(p, s); return `<tr>
+      <td>${s.p}</td><td class="highlight">${doseLabel(s.d)}</td>
+      ${multiVial ? `<td>${stepVial(p, s)} mg</td>` : ''}
+      <td>${unitsHtml(u)}</td><td>${fmt(Math.round(u * 10) / 1000)} mL</td><td>${s.n || '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+}
+function loadPresetByName(name, dose, vial) {
+  const i = pepIdx(name); if (i < 0) return;
+  loadPresetInCalc(i, dose, vial);
+}
+
+// ─── QUICK REFERENCE (generated) ───────────────────────────────────────
+function renderQuickRef() {
+  const el = document.getElementById('quick-ref-body'); if (!el) return;
+  el.innerHTML = PRESETS.filter(p => p.ladder).map(p => {
+    const vials = [...new Set(p.ladder.map(s => stepVial(p, s)))];
+    const concs = vials.map(v => v / p.water);
+    const conc  = concs.length > 1 ? `${fmt(Math.min(...concs))}–${fmt(Math.max(...concs))}` : fmt(concs[0]);
+    const a = p.ladder[0], z = p.ladder[p.ladder.length - 1];
+    return `<tr><td>${p.name}</td><td>${vials.join(' / ')} mg</td><td>${fmt(p.water)} mL${p.water !== 3 ? ' ⭐' : ''}</td>
+      <td>${conc} mg/mL</td><td>${p.freq}</td>
+      <td class="highlight">${doseLabel(a.d)} · ${fmt(round1(stepUnits(p, a)))} u</td>
+      <td>${doseLabel(z.d)} · ${fmt(round1(stepUnits(p, z)))} u${z.v && z.v !== p.vial ? ` (${z.v} mg vial)` : ''}</td></tr>`;
+  }).join('');
+}
+
+// ─── PROTOCOL BUILDER ──────────────────────────────────────────────────
+const GOALS = [
+  { id:'weight',    ico:'⚖️', name:'Lose weight',            sub:'Steady fat loss' },
+  { id:'keepoff',   ico:'🔒', name:'Keep it off',            sub:'Maintain after losing' },
+  { id:'belly',     ico:'🎯', name:'Lose belly fat',         sub:'Visceral / android fat' },
+  { id:'muscle',    ico:'💪', name:'Build & keep muscle',    sub:'Recovery, sleep, lean mass' },
+  { id:'repair',    ico:'🩹', name:'Aches, pains & inflammation', sub:'Joints, tendons, gut' },
+  { id:'skin',      ico:'✨', name:'Skin & hair',            sub:'Collagen, skin quality' },
+  { id:'cognitive', ico:'🧠', name:'Focus & calm',           sub:'Cognition, stress' },
+  { id:'longevity', ico:'🌱', name:'Longevity',              sub:'Cellular & metabolic health' },
+  { id:'libido',    ico:'❤️', name:'Libido',                 sub:'On-demand' },
+];
+let bState = { goals: [], kg: 90, glp: 'Retatrutide' };
+try { Object.assign(bState, JSON.parse(localStorage.getItem('peptide-builder-v1') || '{}')); } catch (e) {}
+function saveBState() { try { localStorage.setItem('peptide-builder-v1', JSON.stringify(bState)); } catch (e) {} }
+
+function renderGoals() {
+  const el = document.getElementById('b-goals'); if (!el) return;
+  el.innerHTML = GOALS.map(g =>
+    `<button type="button" class="b-goal${bState.goals.includes(g.id) ? ' on' : ''}" aria-pressed="${bState.goals.includes(g.id)}" onclick="toggleGoal('${g.id}')">
+       <span class="g-ico" aria-hidden="true">${g.ico}</span><span class="g-name">${g.name}</span><span class="g-sub">${g.sub}</span></button>`).join('');
+  const kg = document.getElementById('b-kg'); if (kg && document.activeElement !== kg) kg.value = bState.kg;
+  const glp = document.getElementById('b-glp'); if (glp) glp.value = bState.glp;
+  const row = document.getElementById('b-glp-row');
+  if (row) row.style.display = (bState.goals.includes('weight') || bState.goals.includes('keepoff')) ? '' : 'none';
+}
+function toggleGoal(id) {
+  const i = bState.goals.indexOf(id);
+  if (i >= 0) bState.goals.splice(i, 1); else bState.goals.push(id);
+  saveBState(); renderGoals(); renderBuilder();
+}
+function setBuilderKg(v) { const n = parseFloat(v); if (n > 30 && n < 300) { bState.kg = n; saveBState(); renderBuilder(); } }
+function setBuilderGlp(v) { bState.glp = v; saveBState(); renderBuilder(); }
+function clearBuilder() { bState.goals = []; saveBState(); renderGoals(); renderBuilder(); }
+
+function buildStack() {
+  const g = id => bState.goals.includes(id);
+  const items = [], notes = [];
+  const add = (name, why, group) => {
+    const ex = items.find(i => i.name === name);
+    if (ex) ex.why.push(why); else items.push({ name, why: [why], group });
+  };
+  const glp = g('weight') || g('keepoff');
+  if (glp) add(bState.glp, g('weight') ? 'Appetite control and fat loss' : 'Maintenance at the lowest dose that holds your weight', 'glp');
+  if (g('repair')) { add('BPC-157', 'Local tissue, tendon and gut repair', 'repair'); add('TB-500', 'Body-wide recovery', 'repair'); }
+  if (g('belly'))  add('Tesamorelin', 'Visceral (belly) fat', 'gh');
+  if (g('muscle')) {
+    if (g('belly')) {
+      add('Ipamorelin', 'GH pulse for recovery, sleep and lean mass', 'gh');
+      notes.push('<b>Tesamorelin takes the place of CJC-1295.</b> Both send the same GHRH signal, so running both only doubles one input. Tesamorelin + Ipamorelin go in one bedtime syringe and cover belly fat and recovery together.');
+    } else {
+      add('CJC-1295', 'GHRH signal for natural GH release', 'gh');
+      add('Ipamorelin', 'GH pulse for recovery, sleep and lean mass', 'gh');
+    }
+  }
+  if (g('skin')) {
+    add('GHK-Cu', 'Collagen and skin quality', 'skin');
+    if (g('repair')) notes.push('<b>One-vial option:</b> the GLOW blend (GHK-Cu + TB-500 + BPC-157) covers skin and repair in a single daily shot, at lower BPC-157 and TB-500 doses than the separate vials.');
+  }
+  if (g('cognitive')) { add('Selank', 'Calm, stress resilience', 'cog'); add('Semax', 'Focus and memory', 'cog'); }
+  if (g('longevity')) { add('Epithalon', 'Short twice-yearly course', 'long'); add('MOTS-C', 'Metabolic and mitochondrial support', 'long'); }
+  if (g('libido'))    add('PT-141', 'On-demand, before activity', 'prn');
+
+  const hasGh = items.some(i => i.group === 'gh');
+  if (glp && hasGh) notes.push('<b>Order matters.</b> GH-axis peptides can push blood glucose up while the weekly injection pulls it down. Get the weekly dose stable first, then add the bedtime peptide, and check fasting glucose, HbA1c and IGF-1 at about 12 weeks.');
+  if (g('weight') && g('belly')) notes.push('<b>You may not need both.</b> Losing weight on a GLP-1 drug already removes a lot of visceral fat. A sound plan is the weekly injection alone for 8–12 weeks, adding Tesamorelin only if your waist measurement stalls.');
+
+  const order = ['glp', 'repair', 'gh', 'skin', 'cog', 'long'];
+  let wk = 1;
+  order.forEach(gr => { const grp = items.filter(i => i.group === gr); if (grp.length) { grp.forEach(i => i.start = wk); wk += 2; } });
+  const scheduled = items.filter(i => i.group !== 'prn').length;
+  if (scheduled >= 3) notes.push(`<b>Stagger the starts.</b> That is ${scheduled} injectables. Begin them in the order shown, one group every two weeks, so that any side effect can be traced to its cause.`);
+  return { items, notes };
+}
+
+function schedRowsFor(names, day) {
+  const order = ['Morning', 'Any time', 'Evening', 'Bedtime'];
+  const rows = {};
+  names.forEach(n => {
+    const p = pepByName(n); if (!p || !p.sched) return;
+    const s = p.sched;
+    if (s.days !== 'all' && !s.days.includes(day)) return;
+    (s.slots || [s.slot]).forEach(sl => { (rows[sl] = rows[sl] || { slot: sl, names: [], fasted: false }).names.push(n); if (s.fasted) rows[sl].fasted = true; });
+  });
+  return order.filter(o => rows[o]).map(o => rows[o]);
+}
+
+function playbook(id) {
+  const kg = bState.kg, lo = fmt(round1(kg * 0.005)), hi = fmt(round1(kg * 0.01));
+  const pLo = Math.round(kg * 1.6 / 5) * 5, pHi = Math.round(kg * 2.2 / 5) * 5;
+  const glp = pepByName(bState.glp), first = glp.ladder[0];
+  const P = {
+    weight: ['⚖️ Lose weight — how to titrate', `
+      <ol>
+        <li><b>Start at ${doseLabel(first.d)} once a week</b> (${fmt(round1(stepUnits(glp, first)))} units), same day every week.</li>
+        <li><b>Hold each dose for at least 4 weeks.</b> The drug takes about 4 weeks to reach a steady level, so earlier increases stack side effects.</li>
+        <li><b>Aim for ${lo}–${hi} kg a week</b> (0.5–1% of your ${fmt(kg)} kg). If you are in that range, stay on the dose. Faster loss costs muscle.</li>
+        <li><b>Step up only when both are true:</b> loss has been under ${lo} kg a week for two weeks running, and side effects are mild.</li>
+        <li><b>Nausea, reflux or constipation:</b> hold the dose, eat smaller meals, keep fluids and electrolytes up. If it lasts more than a week, go back one step.</li>
+        <li><b>Stop climbing at the lowest dose that works.</b> The top of the ladder is a ceiling, and most people never need it.</li>
+        <li><b>Protect muscle:</b> ${pLo}–${pHi} g protein a day (1.6–2.2 g/kg) and resistance training 3+ times a week. Without both, a quarter or more of the weight lost on these drugs can be lean tissue.</li>
+      </ol>`],
+    keepoff: ['🔒 Keep it off — maintenance', `
+      <ul>
+        <li><b>Stopping outright usually means regain.</b> In the SURMOUNT-4 trial, people switched from tirzepatide to placebo regained 14% of body weight over a year, while those who continued lost a further 5.5%.</li>
+        <li><b>At goal weight, step down instead of stopping:</b> drop one ladder step, hold 4 weeks, weigh weekly.</li>
+        <li><b>Weight steady within 2%</b> (about ${fmt(round1(kg * 0.02))} kg)? Drop another step. Your maintenance dose is the lowest step where it stays put.</li>
+        <li><b>Regained more than 2–3%?</b> Go back up one step and hold there.</li>
+        <li><b>Keep the habits that hold the result:</b> ${pLo}–${pHi} g protein a day, lifting 3+ times a week, a weekly weigh-in.</li>
+        <li>Step-down tapering is a practical approach; it has not been tested in a trial the way continuous dosing has.</li>
+      </ul>`],
+    belly: ['🎯 Belly (visceral) fat — how to run it', `
+      <ul>
+        <li><b>Tesamorelin is the only peptide with trial evidence here:</b> roughly 15–18% less visceral fat over 26 weeks in HIV-lipodystrophy trials, with little change in scale weight. Use outside that group is off-label.</li>
+        <li><b>Dose:</b> 1 mg at bedtime for 2 weeks, then 2 mg nightly.</li>
+        <li><b>Measure the right thing:</b> waist at the navel every fortnight, and a DEXA scan at baseline and 12–26 weeks if you can. The scales will not show it.</li>
+        <li><b>Bloods:</b> fasting glucose or HbA1c, and IGF-1, before you start and at about 12 weeks. Lower the dose if IGF-1 goes above range or glucose climbs.</li>
+        <li><b>It lasts only while you take it.</b> In the trials the fat returned within months of stopping, so plan repeat cycles and keep training and diet in place.</li>
+        <li><b>AOD-9604 is left out on purpose:</b> it is sold for belly fat but failed its obesity trials.</li>
+      </ul>`],
+    muscle: ['💪 Muscle & recovery — what to expect', `
+      <ul>
+        <li><b>Training, protein and sleep build the muscle.</b> These peptides raise your own GH and IGF-1. Studies of GH in healthy adults show more lean mass (partly water) without a clear strength gain, so treat this as recovery and sleep support.</li>
+        <li><b>Dose:</b> 100 mcg of each for 2 weeks, 150 mcg for 2 weeks, then 200 mcg. Both in one syringe.</li>
+        <li><b>Timing is the whole game:</b> bedtime, at least 2–3 hours after food. Insulin from a meal blunts the GH pulse.</li>
+        <li><b>Puffy hands, tingling fingers or rising fasting glucose</b> mean the dose is too high. Go back one step.</li>
+        <li><b>Cycle:</b> 8–12 weeks on, 4–8 weeks off. Check IGF-1 at week 8–12 and keep it inside the reference range.</li>
+        <li><b>Protein:</b> ${pLo}–${pHi} g a day for ${fmt(kg)} kg.</li>
+      </ul>`],
+    repair: ['🩹 Aches, pains & inflammation — the phased plan', `
+      <ul>
+        <li><b>Be clear on the evidence:</b> almost everything known about BPC-157 and TB-500 comes from animal studies. There are no controlled human trials.</li>
+        <li><b>Weeks 1–4:</b> BPC-157 250 mcg twice a day + TB-500 2.5 mg twice a week.</li>
+        <li><b>Weeks 5–8:</b> BPC-157 250–500 mcg once a day + TB-500 2 mg once a week.</li>
+        <li><b>Then 4 weeks off.</b> No dose titration is needed with these two.</li>
+        <li><b>Where:</b> BPC-157 under the skin near the sore area (or abdomen for gut). TB-500 anywhere.</li>
+        <li><b>No change by week 4–6?</b> Stop and get the joint or tendon properly assessed.</li>
+        <li><b>Avoid</b> with any current or past cancer, and if you are drug-tested for sport (both are WADA-banned).</li>
+      </ul>`],
+    skin: ['✨ Skin & hair', `
+      <ul><li><b>GHK-Cu</b> 1 mg, 5 days a week, rising to 2 mg by week 9. Evening.</li>
+      <li>The solution is blue (that is the copper) and can sting. Injecting slowly helps.</li>
+      <li>Photograph the same area in the same light every 4 weeks; changes are slow.</li>
+      <li>The human evidence is for GHK-Cu in creams and serums, which are a lower-risk place to start.</li></ul>`],
+    cognitive: ['🧠 Focus & calm', `
+      <ul><li><b>Selank</b> for calm, <b>Semax</b> for focus. Both in the morning; Semax late in the day can disturb sleep.</li>
+      <li>Run 2–4 weeks, then take 1–2 weeks off.</li>
+      <li>Start one, add the other a week later, so you can tell which does what.</li>
+      <li>Both are also sold as nasal sprays, which is how most of the clinical use was done.</li></ul>`],
+    longevity: ['🌱 Longevity', `
+      <ul><li><b>Epithalon</b> is a short course (5 mg nightly for 20 days, or 10 mg for 10), repeated every 4–6 months. It is not a daily peptide.</li>
+      <li><b>MOTS-C:</b> 4–8 weeks on, 2–4 off. Published sources disagree widely on dose — see the note on its card.</li>
+      <li>Evidence for both is thin. Sleep, training, blood pressure and lipids move lifespan far more than either.</li></ul>`],
+    libido: ['❤️ Libido', `
+      <ul><li><b>PT-141</b> is taken only when needed, at least 45 minutes beforehand.</li>
+      <li>Test 0.5 mg first; most people settle at 1–1.75 mg. Never more than one dose in 24 hours or 8 in a month.</li>
+      <li>Nausea is common (about 4 in 10). Taking it after a light snack helps.</li>
+      <li>It raises blood pressure for several hours. Do not use with uncontrolled hypertension.</li></ul>`],
+  };
+  return P[id];
+}
+
+function det(title, sub, body, open) {
+  return `<details class="b-det"${open ? ' open' : ''}><summary>${title}${sub ? ` <span class="s-sub">${sub}</span>` : ''}</summary><div class="b-body">${body}</div></details>`;
+}
+
+function renderBuilder() {
+  const out = document.getElementById('b-output'); if (!out) return;
+  if (!bState.goals.length) {
+    out.innerHTML = '<div class="card"><div class="b-empty">Pick one or more goals above and your protocol appears here —<br>what to take, how much to draw, when, and how to step the dose up.</div></div>';
+    return;
+  }
+  const { items, notes } = buildStack();
+  const names = items.map(i => i.name);
+  const dayOrder = [1, 2, 3, 4, 5, 6, 0], dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  // 1 — the stack
+  let h = `<div class="card"><div class="card-title">🧬 Your protocol</div>
+    <div class="dosage-table-wrap"><table class="dosage-table">
+      <thead><tr><th>Peptide</th><th>What it is for</th><th>Start</th><th>First dose</th><th>Evidence</th></tr></thead><tbody>
+      ${items.map(it => { const p = pepByName(it.name), s = p.ladder[0]; return `<tr>
+        <td><strong style="color:var(--ink)">${it.name}</strong></td><td>${it.why.join('; ')}</td>
+        <td>${it.start ? 'Week ' + it.start : 'As needed'}</td>
+        <td class="highlight">${it.group === 'glp' && !bState.goals.includes('weight') ? 'Step down from your current dose' : doseLabel(s.d) + ' · ' + fmt(round1(stepUnits(p, s))) + ' u'}</td><td>${evChip(p)}</td></tr>`; }).join('')}
+      </tbody></table></div>
+    ${notes.map(n => `<div class="b-note">${n}</div>`).join('')}
+    <div class="b-actions">
+      <button class="b-btn primary" onclick="savePlan()">★ Save as my plan</button>
+      <button class="b-btn teal" onclick="addPlanToTracker()">+ Add all vials to Tracker</button>
+      <button class="b-btn" onclick="clearBuilder()">Clear</button>
+    </div>
+    <div class="today-src">Saving puts this schedule on the Today card at the top of this tab.</div></div>`;
+
+  // 2 — per-peptide ladders
+  h += `<div class="card"><div class="card-title">💉 Dose ladders — what to draw at each step</div>
+    <p class="b-intro" style="margin-bottom:12px;">All use a U-100 insulin syringe. Tap a peptide to open it.</p>`;
+  h += items.map((it, i) => {
+    const p = pepByName(it.name), s = p.ladder[0], v0 = stepVial(p, s);
+    const body = `
+      <dl class="b-kv">
+        <dt>Mix</dt><dd>${v0} mg vial + ${fmt(p.water)} mL BAC water = ${fmt(v0 / p.water)} mg/mL</dd>
+        <dt>When</dt><dd>${p.timing || p.freq}</dd>
+        <dt>Step up</dt><dd>${p.step ? 'No sooner than every ' + p.step : 'Follow the phases below'}</dd>
+        <dt>Cycle</dt><dd>${p.cycle || '—'}</dd>
+        <dt>Storage</dt><dd>${p.storage}</dd>
+        <dt>Evidence</dt><dd>${evChip(p)} ${p.evNote || ''}</dd>
+      </dl>
+      ${p.caution ? `<div class="caution-banner">⚠️ ${p.caution}</div>` : ''}
+      ${ladderTable(p)}
+      <div class="b-actions">
+        <button class="b-btn primary" onclick="loadPresetByName('${p.name}', ${s.d}, ${v0})">→ Calculator</button>
+        <button class="b-btn teal" onclick="addProtocolVial('${p.name}', ${v0}, ${p.water}, ${s.d}, 'From Protocol Builder')">+ Add to Tracker</button>
+      </div>`;
+    return det(it.name, `${it.start ? 'starts week ' + it.start : 'as needed'} · ${p.freq}`, body, i === 0);
+  }).join('') + '</div>';
+
+  // 3 — weekly schedule
+  const anySched = names.some(n => (pepByName(n) || {}).sched);
+  if (anySched) {
+    h += `<div class="card"><div class="card-title">📅 Your week</div><div class="b-sched">` +
+      dayOrder.map(d => { const rows = schedRowsFor(names, d);
+        return `<div class="d">${dayNames[d]}</div><div class="i">${rows.map(r =>
+          `<div><span class="sl">${r.slot}</span>${r.names.join(' + ')}${r.fasted ? ' <span class="fa">⚠ fasted</span>' : ''}</div>`).join('') || '—'}</div>`; }).join('') +
+      `</div>${names.includes('Epithalon') ? '<div class="today-src">Epithalon runs for a 10–20 day course only, then stops for 4–6 months.</div>' : ''}
+       ${names.includes('PT-141') ? '<div class="today-src">PT-141 is as-needed and is not on the schedule.</div>' : ''}</div>`;
+  }
+
+  // 4 — goal playbooks + shared rules
+  h += `<div class="card"><div class="card-title">📖 How to run it</div>`;
+  h += GOALS.filter(g => bState.goals.includes(g.id)).map((g, i) => { const pb = playbook(g.id); return det(pb[0], '', pb[1], i === 0); }).join('');
+  h += det('📈 Titration rules that apply to everything', '', `
+      <ol>
+        <li><b>One change at a time.</b> Never start a new peptide and raise another in the same week.</li>
+        <li><b>Start at the first step</b>, even if you have used something similar before.</li>
+        <li><b>Hold, then step.</b> Weekly injections: 4 weeks per step. Daily peptides: 2 weeks per step.</li>
+        <li><b>Step up for a reason</b> — the goal has stalled and side effects are mild. If the current dose is working, stay on it.</li>
+        <li><b>Mild side effects:</b> hold. <b>Persistent or unpleasant:</b> go back one step. <b>Severe:</b> stop.</li>
+        <li><b>New vial strength = new units.</b> Re-check the number in the Calculator every time the vial size changes.</li>
+        <li><b>Missed a weekly dose?</b> Take it if fewer than 4 days late; otherwise skip it and resume on your usual day. Never double up.</li>
+        <li><b>Off for 3+ weeks?</b> Restart a weekly injection from a lower step, not where you left off.</li>
+      </ol>`);
+  h += det('🩸 Bloods and tracking', '', `
+      <ul>
+        <li><b>Before you start:</b> fasting glucose and HbA1c, lipids, kidney and liver panel, TSH. Add IGF-1 for any GH-axis peptide.</li>
+        <li><b>Repeat at about 12 weeks</b>, then every 3–6 months while you continue.</li>
+        <li><b>Weekly:</b> body weight, same scales, same time of day.</li>
+        <li><b>Fortnightly:</b> waist at the navel. <b>Occasionally:</b> blood pressure and resting heart rate (retatrutide raises heart rate a little).</li>
+        <li><b>Best measure of belly fat and muscle:</b> a DEXA scan at baseline and every 3–6 months.</li>
+      </ul>`);
+  h += det('🚫 Do not use — or get medical advice first', '', `
+      <ul>
+        <li><b>Weekly GLP-1 type injections:</b> personal or family history of medullary thyroid cancer or MEN2; past pancreatitis; severe gastroparesis; pregnancy. Tell the anaesthetist before any sedation or surgery.</li>
+        <li><b>GH-axis peptides</b> (CJC-1295, Ipamorelin, Tesamorelin, Sermorelin): active or recent cancer; uncontrolled diabetes; pregnancy.</li>
+        <li><b>BPC-157, TB-500, GHK-Cu:</b> active or past cancer; pregnancy. GHK-Cu also with Wilson's disease.</li>
+        <li><b>PT-141, Melanotan II:</b> uncontrolled high blood pressure or heart disease.</li>
+        <li><b>Drug-tested sport:</b> BPC-157, TB-500 and all GH-releasing peptides are banned by WADA.</li>
+        <li><b>Stop and seek urgent care for:</b> severe abdominal pain that goes through to the back, vomiting that will not stop, swelling of the face or throat, chest pain, or sudden vision change.</li>
+      </ul>`);
+  h += det('🧊 Mixing, injecting and storing', '', `
+      <ul>
+        <li><b>Mix:</b> run the BAC water down the inside wall of the vial. Swirl gently, never shake. Discard if cloudy.</li>
+        <li><b>Label the vial</b> with the date and mg/mL.</li>
+        <li><b>Store:</b> fridge (2–8 °C), away from light, never frozen once mixed. Use within about 30 days unless the peptide's card says less.</li>
+        <li><b>Inject:</b> 29–31 G insulin syringe under the skin of the abdomen, thigh or upper arm. Stay 5 cm away from the navel.</li>
+        <li><b>Rotate sites,</b> at least 2–3 cm from the last one.</li>
+        <li><b>More than 100 units?</b> Split it into two injections at different sites.</li>
+      </ul>`);
+  h += `<div class="source-note" style="margin-top:14px;">Built from this app's dose ladders, cross-checked against PepEdHub.com, PeptideDosages.com and published trial data (November 2026). Most of these compounds are not approved medicines and have no established human dose. Educational reference only — not medical advice. Review any plan with a doctor who can order and read your bloods.</div></div>`;
+  out.innerHTML = h;
+}
+
+// ─── SAVED PLAN → TODAY CARD ───────────────────────────────────────────
+let savedPlan = null;
+try { savedPlan = JSON.parse(localStorage.getItem('peptide-plan-v1') || 'null'); } catch (e) {}
+function savePlan() {
+  const { items } = buildStack();
+  savedPlan = { names: items.map(i => i.name), savedAt: new Date().toLocaleDateString() };
+  try { localStorage.setItem('peptide-plan-v1', JSON.stringify(savedPlan)); } catch (e) {}
+  renderToday();
+  showToast('Saved — your Today card now follows this plan', 'success');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function clearPlan() {
+  savedPlan = null;
+  try { localStorage.removeItem('peptide-plan-v1'); } catch (e) {}
+  renderToday(); showToast('Saved plan removed', 'info', 1800);
+}
+function addPlanToTracker() {
+  const { items } = buildStack(); let added = 0;
+  items.forEach((it, i) => {
+    if (vials.some(v => v.name.toLowerCase() === it.name.toLowerCase())) return;
+    const p = pepByName(it.name), s = p.ladder[0], v0 = stepVial(p, s);
+    vials.push({ id: Date.now() + i, name: p.name, vialMg: v0, waterMl: p.water, doseMg: s.d, notes: 'From Protocol Builder · ' + p.freq,
+                 concMgMl: v0 / p.water, mgUsed: 0, addedAt: new Date().toLocaleDateString() });
+    added++;
+  });
+  saveVials(); renderVials(); renderToday();
+  showToast(added ? `${added} vial${added > 1 ? 's' : ''} added to Tracker` : 'Those vials are already in your Tracker', added ? 'success' : 'info');
+}
+function todayUnits(name) {
+  const v = vials.find(x => x.name.toLowerCase() === name.toLowerCase());
+  if (v) return fmt(round1(v.doseMg / v.concMgMl * 100)) + ' u';
+  const p = pepByName(name);
+  return p && p.ladder ? fmt(round1(stepUnits(p, p.ladder[0]))) + ' u start' : '';
+}
+function renderToday() {
+  const wrap = document.getElementById('today-doses'); if (!wrap) return;
+  const nameEl = document.getElementById('today-name'), tipEl = document.getElementById('today-tip'), srcEl = document.getElementById('today-src');
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const d = new Date().getDay();
+  if (nameEl) nameEl.textContent = days[d];
+  let rows;
+  if (savedPlan && savedPlan.names && savedPlan.names.length) {
+    rows = schedRowsFor(savedPlan.names, d).map(r => ({ slot: r.slot, fasted: r.fasted,
+      html: r.names.map(n => `${n} <span class="tunits">${todayUnits(n)}</span>`).join(' &nbsp;+&nbsp; ') }));
+    if (srcEl) srcEl.innerHTML = `From your saved plan (${savedPlan.savedAt}). Units come from your Tracker when the vial is in it. <a href="#" onclick="clearPlan();return false;" style="color:var(--accent);">Remove plan</a>`;
+  } else {
+    rows = dosesForDay(d).map(r => ({ slot: r.slot, fasted: r.fasted, html: r.names }));
+    if (srcEl) srcEl.textContent = 'Showing the default schedule. Build and save a protocol below to make this yours.';
+  }
+  wrap.innerHTML = rows.length ? rows.map(r =>
+    `<div class="today-row${r.fasted ? ' fasted' : ''}"><span class="tslot">${r.slot}</span><span class="tnames">${r.html}</span>${r.fasted ? '<span class="tflag">⚠ fasted</span>' : ''}</div>`).join('')
+    : '<div class="today-rest">Nothing scheduled today.</div>';
+  if (tipEl) {
+    const anyFasted = rows.some(r => r.fasted);
+    tipEl.style.display = anyFasted ? '' : 'none';
+    tipEl.innerHTML = '<b>Reminder:</b> the bedtime injection must be fasted — at least 2–3 hours after your last meal.';
+  }
+}
+
+function initV9() {
+  const qs = document.getElementById('calc-quick');
+  if (qs) qs.innerHTML = '<option value="">Choose a peptide…</option>' + PRESETS.map((p, i) => `<option value="${i}">${p.name} — ${p.vial} mg vial</option>`).join('');
+  renderQuickRef(); renderGoals(); renderBuilder();
+}
+
 // ─── INIT ──────────────────────────────────────────────────────────────
 renderPeptidePills();
 renderVials();
 renderToday();
+initV9();
 buildBlendPresetPills();
 buildBlendWaterPills();
 setupTabKeyboard();
