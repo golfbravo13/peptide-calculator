@@ -1984,25 +1984,23 @@
         <div class="dosage-meta">
           <strong>Reconstitution:</strong> Add 3.0 mL bacteriostatic water → ~6.67 mg/mL &nbsp;|&nbsp;
           <strong>Conversion:</strong> 1 unit = 0.01 mL ≈ 66.7 mcg &nbsp;|&nbsp;
-          <strong>Frequency:</strong> Once daily (SubQ) &nbsp;|&nbsp;
+          <strong>Frequency:</strong> 2–3× weekly (SubQ) &nbsp;|&nbsp;
           <strong>Syringe:</strong> U-100 insulin &nbsp;|&nbsp;
           <strong>Storage:</strong> Freeze lyophilized; refrigerate after reconstitution, use within 7 days
         </div>
-        <div class="protocol-label">Standard Titration Protocol</div>
+        <div class="protocol-label">Standard Protocol</div>
         <div class="dosage-table-wrap">
           <table class="dosage-table">
-            <thead><tr><th>Phase</th><th>Daily Dose</th><th>Units / Injection</th><th>Volume (mL)</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Phase</th><th>Dose / Injection</th><th>Units / Injection</th><th>Volume (mL)</th><th>Frequency</th></tr></thead>
             <tbody>
-              <tr><td>Weeks 1–2</td><td class="highlight">200 mcg (0.2 mg)</td><td>3 units</td><td>0.03 mL</td><td>Starting dose — use 30-unit syringe for precision</td></tr>
-              <tr><td>Weeks 3–4</td><td class="highlight">400 mcg (0.4 mg)</td><td>6 units</td><td>0.06 mL</td><td>—</td></tr>
-              <tr><td>Weeks 5–6</td><td class="highlight">600 mcg (0.6 mg)</td><td>9 units</td><td>0.09 mL</td><td>—</td></tr>
-              <tr><td>Weeks 7–8</td><td class="highlight">800 mcg (0.8 mg)</td><td>12 units</td><td>0.12 mL</td><td>—</td></tr>
-              <tr><td>Weeks 9–12+</td><td class="highlight">1,000 mcg (1.0 mg)</td><td>15 units</td><td>0.15 mL</td><td>Maintenance dose</td></tr>
+              <tr><td>Weeks 1–2</td><td class="highlight">5 mg</td><td>75 units</td><td>0.75 mL</td><td>2×/week</td></tr>
+              <tr><td>Weeks 3–8</td><td class="highlight">5 mg</td><td>75 units</td><td>0.75 mL</td><td>3×/week (Mon/Wed/Fri)</td></tr>
+              <tr><td>Upper limit</td><td class="highlight">10 mg</td><td>150 units</td><td>1.50 mL</td><td>2–3×/week — <strong style="color:var(--warning)">split into 2 injections</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="dosage-note">Titrate slowly — hold each dose for 2 weeks before escalating. One 20 mg vial covers ~20 days at the 1,000 mcg maintenance dose. Limited human clinical data available; based on research protocols. Monitor tolerance at each step.</div>
-        <div class="dosage-note danger">⚠️ <strong style="color:var(--accent3)">Sources disagree by more than 10×.</strong> This table is the conservative daily protocol. PepEdHub and many vendors list 5–10 mg, 2–3 times a week. No human dose of MOTS-C has been validated.</div>
+        <div class="dosage-note">One 20 mg vial is four 5 mg doses — about 8 days at three doses a week. Cycle: 4–8 weeks on, 2–4 weeks off.</div>
+        <div class="dosage-note danger">⚠️ <strong style="color:var(--accent3)">No human dose of MOTS-C has been validated.</strong> This is the 5–10 mg, 2–3×/week protocol listed by PepEdHub and most vendors. An older daily protocol of 200–1,000 mcg also circulates and gives a far lower weekly total.</div>
       </div>
 
       <hr class="dosage-divider" />
@@ -2291,7 +2289,7 @@
             <div class="cycle-icon">🔥</div>
             <div><div class="cycle-name">MOTS-C</div><div class="cycle-purpose">Metabolic &amp; mitochondrial support</div></div>
           </div>
-          <div class="cycle-dose">0.2–1 mg/day here · others 5–10 mg 2–3×/wk</div>
+          <div class="cycle-dose">5–10 mg, 2–3×/week · SubQ</div>
           <span class="cycle-badge" style="background:rgba(247,151,30,0.15);color:#f7971e">Fat Loss</span>
           <div class="cycle-duration-label">
             <span class="cycle-duration-text">Cycle length</span>
@@ -2979,7 +2977,7 @@ const PRESETS = [
   { name:"Sermorelin",    full:"Sermorelin",                                type:"GHRH Analogue",               cat:"Body Comp",               tip:"GHRH analogue — gentle natural GH support at bedtime.",                       vial:3,  water:3,  dose:0.2,  doseRange:"0.2–0.5 mg",    freq:"Once daily (bedtime)",route:"Subcutaneous",         storage:"Refrigerate; use within 30 days",  notes:"Best taken on an empty stomach at bedtime. Stimulates natural GH release." },
   { name:"Selank",        full:"Selank (Anxiolytic Nootropic)",             type:"Nootropic / Anxiolytic",      cat:"Cognitive",               tip:"Anxiolytic nootropic — calm focus and stress resilience.",                    vial:10, water:3,  dose:0.3,  doseRange:"250–500 mcg",    freq:"Once daily",         route:"Subcutaneous or intranasal", storage:"Refrigerate; use within 3–4 weeks", notes:"Synthetic analogue of the immunopeptide tuftsin with anxiolytic and nootropic effects — eases anxiety and supports calm focus without sedation. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 250 mcg = 7.5 units, 500 mcg = 15 units. Commonly run 4 weeks on / 4 weeks off. Also available as a nasal spray." },
   { name:"Semax",         full:"Semax (Nootropic / Neuroprotective)",       type:"Nootropic / Neuroprotective", cat:"Cognitive",               tip:"Nootropic — focus, memory and neuroprotection.",                              vial:10, water:3,  dose:0.3,  doseRange:"200–600 mcg",    freq:"1–2x daily",         route:"Subcutaneous or intranasal", storage:"Refrigerate; use within 3–4 weeks", notes:"ACTH(4–10) fragment with nootropic and neuroprotective effects — supports focus, memory and BDNF. 10 mg vial + 3 mL BAC water = 3.33 mg/mL. 300 mcg = 9 units, 600 mcg = 18 units. Take in the morning / early day to avoid disrupting sleep. Also available as a nasal spray." },
-  { name:"MOTS-C",        full:"MOTS-C (Mitochondrial-derived Peptide)",    type:"Metabolic/Longevity",         cat:"Longevity & Skin Care",   tip:"Mitochondrial peptide for metabolic health and endurance.",                   vial:20, water:3,  dose:0.2,  doseRange:"200–1,000 mcg",  freq:"Once daily",         route:"Subcutaneous",          storage:"Freeze lyophilized; refrigerate after recon, use within 7 days", notes:"Mitochondria-derived peptide. Improves insulin sensitivity, metabolic flexibility, and exercise capacity. Titrate from 200 mcg/day, escalating every 2 weeks up to 1,000 mcg. Longevity and metabolic health protocols." },
+  { name:"MOTS-C",        full:"MOTS-C (Mitochondrial-derived Peptide)",    type:"Metabolic/Longevity",         cat:"Longevity & Skin Care",   tip:"Mitochondrial peptide for metabolic health and endurance.",                   vial:20, water:3,  dose:5.0,  doseRange:"5–10 mg",        freq:"2–3x weekly",        route:"Subcutaneous",          storage:"Freeze lyophilized; refrigerate after recon, use within 7 days", notes:"Mitochondria-derived peptide studied for insulin sensitivity, metabolic flexibility and exercise capacity. 20 mg vial + 3 mL BAC water = 6.67 mg/mL. 5 mg = 75 units; 10 mg = 150 units (two injections). One vial is four 5 mg doses, so at three doses a week it is used within about 8 days." },
   { name:"GHK-Cu",        full:"GHK-Cu (Copper Peptide)",                   type:"Skin/Anti-aging/Collagen",    cat:"Longevity & Skin Care",   tip:"Copper peptide — collagen, skin quality and healing.",                        vial:50, water:3,  dose:1.0,  doseRange:"1–2 mg",         freq:"Daily or 2x weekly", route:"Subcutaneous or topical",storage:"Refrigerate; use within 4 weeks",  notes:"Copper-binding peptide that stimulates collagen synthesis, wound healing, and skin regeneration. Can also be used topically. Often combined in GLOW Stack." },
   { name:"Epithalon",     full:"Epithalon / Epitalon (Telomerase Peptide)", type:"Longevity / Telomere",        cat:"Longevity & Skin Care",   tip:"Telomerase-activating longevity peptide; short annual cycles.",               vial:10, water:3,  dose:5.0,  doseRange:"5–10 mg/day",    freq:"Daily (short cycle)",route:"Subcutaneous",          storage:"Freeze lyophilized; refrigerate after recon; use within 2–3 weeks", notes:"Tetrapeptide that activates telomerase and supports the pineal gland / sleep-wake regulation. Run as a short course — 5–10 mg/day for 10–20 consecutive days, repeated 2–3× per year. At 10 mg vial + 3 mL = 3.33 mg/mL a 5 mg dose = 150 units (split into 2) and 10 mg = 300 units (split into 3). If you prefer fewer injections, reconstitute in 1–1.5 mL and re-check the units in the Calculator. Inject at night, at least 2 h after food." },
   { name:"AOD-9604",      full:"AOD-9604 (Tyr-hGH Fragment 177–191)",       type:"Fat Metabolism/Lipolysis",    cat:"Weight Management",       tip:"hGH fragment — fat loss without affecting blood sugar.",                      vial:5,  water:3,  dose:0.3,  doseRange:"300–500 mcg",    freq:"Once daily (fasted)", route:"Subcutaneous",          storage:"Refrigerate; use within 30–45 days",  notes:"Synthetic C-terminal fragment of human growth hormone. Supports fat breakdown (lipolysis) without affecting IGF-1 or blood sugar. Inject fasted in the morning for best effect. Titrate from 300 mcg for 4 weeks then increase to 500 mcg." },
@@ -3616,7 +3614,7 @@ const PEP_EXTRA = {
     timing:'Once weekly, same day each week, any time. No fasting.', cycle:'Ongoing',
     sched:{ days:[0], slot:'Any time' },
     ladder:[ L('Wk 1–4',2.5,'Label starting dose'), L('Wk 5–8',5,'Switch to 30 mg vial',30), L('Wk 9–12',7.5,'',30),
-             L('Wk 13–16',10,'',30), L('Wk 17–20',12.5,'Switch to 60 mg vial',60), L('Wk 21+',15,'Label maximum',60) ] },
+             L('Wk 13–16',10,'One full syringe',30), L('Wk 17–20',12.5,'Two injections',30), L('Wk 21+',15,'Label maximum · two injections',30) ] },
   "Wolverine Stack": { ev:'preclinical', evNote:'No controlled human trials of either peptide or the combination.',
     timing:'Once daily, any time. No fasting.', cycle:'4–8 weeks on, then 4–6 weeks off',
     sched:{ days:'all', slot:'Any time' },
@@ -3667,10 +3665,10 @@ const PEP_EXTRA = {
     ladder:[ L('Wk 1',0.3), L('Wk 2–4',0.6) ] },
   "MOTS-C": { ev:'preclinical', step:'2 weeks',
     evNote:'No completed human trial of MOTS-C itself.',
-    caution:'<b>Sources disagree by more than 10×.</b> This ladder (200–1,000 mcg daily) is the conservative one. PepEdHub and many vendors list 5–10 mg, 2–3 times a week. Neither is validated in humans.',
-    timing:'Once daily, morning.', cycle:'4–8 weeks on, 2–4 weeks off',
-    sched:{ days:'all', slot:'Morning' },
-    ladder:[ L('Wk 1–2',0.2), L('Wk 3–4',0.4), L('Wk 5–6',0.6), L('Wk 7–8',0.8), L('Wk 9+',1,'Maintenance') ] },
+    caution:'<b>No human dose has been validated.</b> This follows the 5–10 mg, 2–3 times a week protocol listed by PepEdHub and most vendors. An older daily protocol of 200–1,000 mcg also circulates and gives a far lower weekly total. A mixed vial keeps about 7 days, so dose three times a week or expect to discard some.',
+    timing:'Morning, on dosing days (Mon / Wed / Fri).', cycle:'4–8 weeks on, 2–4 weeks off',
+    sched:{ days:[1,3,5], slot:'Morning' },
+    ladder:[ L('Wk 1–2',5,'Twice a week'), L('Wk 3–8',5,'Three times a week'), L('Upper limit',10,'2–3 times a week · two injections') ] },
   "GHK-Cu": { ev:'limited', evNote:'Human data is for topical use. Injected use rests on animal and lab work.',
     caution:'Do not use with Wilson’s disease or copper sensitivity, active cancer, or in pregnancy.',
     timing:'Evening, 5 days a week. No fasting.', cycle:'4–8 weeks on (up to 12), 4 weeks off',
@@ -3894,7 +3892,7 @@ function playbook(id) {
       <li>Both are also sold as nasal sprays, which is how most of the clinical use was done.</li></ul>`],
     longevity: ['🌱 Longevity', `
       <ul><li><b>Epithalon</b> is a short course (5 mg nightly for 20 days, or 10 mg for 10), repeated every 4–6 months. It is not a daily peptide.</li>
-      <li><b>MOTS-C:</b> 4–8 weeks on, 2–4 off. Published sources disagree widely on dose — see the note on its card.</li>
+      <li><b>MOTS-C:</b> 5 mg twice a week for 2 weeks, then three times a week. 4–8 weeks on, 2–4 off. No human dose is validated — see the note on its card.</li>
       <li>Evidence for both is thin. Sleep, training, blood pressure and lipids move lifespan far more than either.</li></ul>`],
     libido: ['❤️ Libido', `
       <ul><li><b>PT-141</b> is taken only when needed, at least 45 minutes beforehand.</li>
